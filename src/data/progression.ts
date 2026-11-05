@@ -122,7 +122,7 @@ export const techRows: { domain: string; school: string[]; work: string[] }[] = 
   { domain: "Data", school: ["Python", "pandas", "scikit-learn", "Plotly", "Streamlit"], work: ["n8n", "ReportLab"] },
 ];
 
-/* Vérification : aucune technologie inventée. Chaque nom doit déjà figurer
+/* Vérification : cohérence avec le reste des données. Chaque nom doit déjà figurer
    dans les compétences, les projets, les dépôts, le CV ou le parcours. */
 const split = (text: string) => text.split(/\s*[·,/]\s*/).filter(Boolean);
 const known = new Set(

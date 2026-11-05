@@ -1,13 +1,12 @@
 /* Logos des langages et outils de la version artistique du CV.
-   Simple Icons (licence CC0), sauf Java et SQL Server, absents de Simple
-   Icons et repris de Devicon (licence MIT). Chaque logo est un tracé unique,
+   Simple Icons (licence CC0), sauf SQL Server, absent de Simple Icons et
+   repris de Devicon (licence MIT). Chaque logo est un tracé unique,
    coloré avec currentColor pour suivre la palette du CV. */
 import {
   siCss,
   siDocker,
   siExpress,
   siFigma,
-  siFramer,
   siGit,
   siGithub,
   siHtml5,
@@ -26,7 +25,6 @@ import {
   siTailwindcss,
   siTypescript,
 } from "simple-icons";
-import javaSvg from "../assets/logos/java.svg?raw";
 import sqlServerSvg from "../assets/logos/sqlserver.svg?raw";
 
 export interface LogoShape {
@@ -47,7 +45,6 @@ function devicon(title: string, svg: string): LogoShape {
 export const logos = {
   python: simple(siPython),
   javascript: simple(siJavascript),
-  java: devicon("Java", javaSvg),
   html5: simple(siHtml5),
   css: simple(siCss),
   sqlserver: devicon("Microsoft SQL Server", sqlServerSvg),
@@ -61,7 +58,6 @@ export const logos = {
   docker: simple(siDocker),
   figma: simple(siFigma),
   n8n: simple(siN8n),
-  framer: simple(siFramer),
   nodedotjs: simple(siNodedotjs),
   express: simple(siExpress),
   postgresql: simple(siPostgresql),

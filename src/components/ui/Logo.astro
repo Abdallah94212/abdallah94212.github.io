@@ -4,17 +4,15 @@ import { logos, type LogoName } from "../../data/logos";
 
 interface Props {
   name: LogoName;
-  class?: string;
   /** Sans titre, le logo est décoratif : le nom est écrit à côté. */
   labelled?: boolean;
 }
 
-const { name, class: className, labelled = false } = Astro.props;
+const { name, labelled = false } = Astro.props;
 const logo = logos[name];
 ---
 
 <svg
-  class={className}
   viewBox={logo.viewBox}
   fill="currentColor"
   role={labelled ? "img" : undefined}

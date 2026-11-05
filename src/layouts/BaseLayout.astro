@@ -22,7 +22,7 @@ interface Props {
 const { title = profile.seo.title, description = profile.seo.description, page, noindex = false, tone, jsonLd } = Astro.props;
 const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL(url("/og.png"), Astro.site).href : undefined;
-const toneStyle = tone ? `--top-bg: ${tone.bg}; --top-ink: ${tone.ink};` : undefined;
+const toneStyle = tone ? `--top-ink: ${tone.ink};` : undefined;
 ---
 
 <!doctype html>

@@ -9,7 +9,6 @@ export function initCvViewer() {
   const label = button?.querySelector<HTMLElement>("[data-cv-zoom-label]");
   if (!viewer || !sheet || !stage || !button || !label) return;
 
-  button.hidden = false;
   const zoomed = () => viewer.dataset.zoom === "on";
 
   function setZoom(on: boolean, pointer?: { x: number; y: number }) {

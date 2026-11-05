@@ -35,7 +35,7 @@ export type CaseBlock =
   | { type: "text"; title: string; paragraphs: string[]; points?: string[] }
   | { type: "media"; shots: Shot[] };
 
-/** Cadre du projet, confirmé par Abdallah : formation ou entreprise. */
+/** Cadre du projet : formation ou entreprise. */
 export type ProjectNature = "Projet académique" | "Projet professionnel";
 
 export interface Project {
@@ -54,8 +54,6 @@ export interface Project {
   cover: Shot;
   secondary: Shot;
   status?: string;
-  /** À compléter par Abdallah : sa contribution personnelle exacte. */
-  role?: string;
   /** « Ce que j'en retiens » : un apprentissage concret, propre au projet. */
   takeaway: string;
   blocks: CaseBlock[];

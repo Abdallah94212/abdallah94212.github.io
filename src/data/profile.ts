@@ -1,5 +1,4 @@
-/* Identité, parcours et compétences : une seule source pour le portfolio et le CV.
-   Tout ce qui figure ici provient du CV d'Abdallah ou de ses dépôts publics. */
+/* Identité, parcours et compétences : une seule source pour le portfolio et le CV. */
 
 export const profile = {
   name: "Abdallah Borji",
