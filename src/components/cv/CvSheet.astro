@@ -11,11 +11,11 @@ import "@fontsource/mona-sans/latin-800.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
 import { Image } from "astro:assets";
 import CvEntry from "./CvEntry.astro";
-import { languages, profile } from "../data/profile";
-import { projectBySlug } from "../data/projects";
-import { cvAward, cvEducation, cvExperience, cvHeadline, cvInterests, cvOtherProjects, cvPhoto, cvProjects, cvSkills, cvSummary } from "../data/cv";
-import { fr } from "../lib/fr";
-import { url } from "../lib/url";
+import { languages, profile } from "../../data/profile";
+import { projectBySlug } from "../../data/projects";
+import { cvAward, cvEducation, cvExperience, cvHeadline, cvInterests, cvOtherProjects, cvPhoto, cvProjects, cvSkills, cvSummary } from "../../data/cv";
+import { fr } from "../../lib/fr";
+import { url } from "../../lib/url";
 
 const shortUrl = (href: string) => href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 const site = Astro.site ? new URL(url("/"), Astro.site).href : undefined;

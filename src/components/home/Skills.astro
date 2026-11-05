@@ -1,7 +1,7 @@
 ---
 import { Picture } from "astro:assets";
-import { evidenceLabels, languages, skillGroups } from "../data/profile";
-import { projects } from "../data/projects";
+import { evidenceLabels, languages, skillGroups } from "../../data/profile";
+import { projects } from "../../data/projects";
 
 const evidence = [
   ...projects.map((project) => ({ id: project.slug, label: project.title, image: project.cover.src, code: "" })),

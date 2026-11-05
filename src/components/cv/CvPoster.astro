@@ -16,12 +16,12 @@ import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
 import { Image } from "astro:assets";
 import QRCode from "qrcode";
-import Logo from "./Logo.astro";
-import { languages, profile, skillGroups } from "../data/profile";
-import { projectBySlug } from "../data/projects";
-import { cvAward, cvEducation, cvExperience, cvHeadline, cvInterests, cvMethods, cvPhoto, cvProjects, cvSummaryBrief, cvToolbox } from "../data/cv";
-import { fr } from "../lib/fr";
-import { projectUrl, url } from "../lib/url";
+import Logo from "../ui/Logo.astro";
+import { languages, profile, skillGroups } from "../../data/profile";
+import { projectBySlug } from "../../data/projects";
+import { cvAward, cvEducation, cvExperience, cvHeadline, cvInterests, cvMethods, cvPhoto, cvProjects, cvSummaryBrief, cvToolbox } from "../../data/cv";
+import { fr } from "../../lib/fr";
+import { projectUrl, url } from "../../lib/url";
 
 const site = Astro.site ? new URL(url("/"), Astro.site).href : undefined;
 // Photo d'identité dans la fenêtre « Fiche » ; sans photo, le cadre seul (voir cv.ts).
