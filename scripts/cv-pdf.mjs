@@ -25,6 +25,8 @@ try {
     await Promise.all(["400", "600", "800"].map((weight) => document.fonts.load(`${weight} 1em "Mona Sans"`)));
     await document.fonts.load(`500 1em "JetBrains Mono"`);
     await document.fonts.ready;
+    // La photo, si elle existe, doit être chargée avant l'impression.
+    await Promise.all([...document.querySelectorAll(".cv-print img")].map((img) => img.decode().catch(() => {})));
   });
   if (!(await page.locator(".cv-print .cv").isVisible())) throw new Error("La version imprimable du CV n'est pas affichée.");
   const pdf = await page.pdf({ preferCSSPageSize: true, tagged: true });

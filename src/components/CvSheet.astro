@@ -9,10 +9,11 @@ import "@fontsource/mona-sans/latin-400.css";
 import "@fontsource/mona-sans/latin-600.css";
 import "@fontsource/mona-sans/latin-800.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
+import { Image } from "astro:assets";
 import CvEntry from "./CvEntry.astro";
 import { languages, profile } from "../data/profile";
 import { projectBySlug } from "../data/projects";
-import { cvAward, cvEducation, cvExperience, cvHeadline, cvInterests, cvOtherProjects, cvProjects, cvSkills, cvSummary } from "../data/cv";
+import { cvAward, cvEducation, cvExperience, cvHeadline, cvInterests, cvOtherProjects, cvPhoto, cvProjects, cvSkills, cvSummary } from "../data/cv";
 import { fr } from "../lib/fr";
 import { url } from "../lib/url";
 
@@ -33,12 +34,15 @@ const projects = cvProjects.map((item) => {
   return { ...item, title: project.title, repo: project.repo };
 });
 
+// La photo se place dans la colonne des intitulés ; sans photo, le cadre seul (voir cv.ts).
+const photoSlot = Boolean(cvPhoto.image) || cvPhoto.showEmptySlot;
+
 const skills = [...cvSkills, { title: "Langues", items: languages.map((language) => `${language.name} (${language.level})`).join(", ") }];
 ---
 
 <div class="cv-print">
   <article class="cv" aria-labelledby="cv-name">
-    <header class="cv-head">
+    <header class:list={["cv-head", { "cv-head--photo": photoSlot }]}>
       <div class="cv-head__identity">
         <h1 class="cv-head__name" id="cv-name">{profile.name}</h1>
         <p class="cv-head__status">{cvHeadline.status}</p>
@@ -48,6 +52,15 @@ const skills = [...cvSkills, { title: "Langues", items: languages.map((language)
       <ul class="cv-head__contact" aria-label="Coordonnées">
         {contacts.map((contact) => <li>{contact.href ? <a href={contact.href}>{contact.text}</a> : contact.text}</li>)}
       </ul>
+      {/* Après le texte dans le document : l'ordre de lecture des logiciels de recrutement ne change pas. */}
+      {
+        photoSlot &&
+          (cvPhoto.image ? (
+            <Image class="cv-head__photo" src={cvPhoto.image} alt={cvPhoto.alt} width={400} height={500} format="jpg" quality={82} loading="eager" />
+          ) : (
+            <div class="cv-head__photo cv-head__photo--empty" aria-hidden="true" />
+          ))
+      }
     </header>
 
     <section class="cv-section">
@@ -62,16 +75,9 @@ const skills = [...cvSkills, { title: "Langues", items: languages.map((language)
       <div class="cv-section__body">
         {
           cvExperience.map((entry) => (
-            <CvEntry title={entry.title} place={entry.place} meta={entry.when} context={entry.context && fr(entry.context)} points={entry.points?.map(fr)} />
+            <CvEntry title={entry.kind ? `${entry.title} (${entry.kind})` : entry.title} place={entry.place} meta={entry.when} context={entry.context && fr(entry.context)} points={entry.points?.map(fr)} />
           ))
         }
-      </div>
-    </section>
-
-    <section class="cv-section cv-section--compact">
-      <h2 id="cv-formation">Formation</h2>
-      <div class="cv-section__body">
-        {cvEducation.map((entry) => <CvEntry title={entry.title} place={entry.place} meta={entry.when} context={entry.context && fr(entry.context)} />)}
       </div>
     </section>
 
@@ -97,10 +103,17 @@ const skills = [...cvSkills, { title: "Langues", items: languages.map((language)
       </dl>
     </section>
 
+    <section class="cv-section cv-section--compact">
+      <h2 id="cv-formation">Formation</h2>
+      <div class="cv-section__body">
+        {cvEducation.map((entry) => <CvEntry title={entry.title} place={entry.place} meta={entry.when} context={entry.context && fr(entry.context)} />)}
+      </div>
+    </section>
+
     <section class="cv-section">
       <h2 id="cv-distinction">Distinction</h2>
       <div class="cv-section__body">
-        <CvEntry title={cvAward.title} place={fr(cvAward.place)} meta={cvAward.when} />
+        <CvEntry title={cvAward.title} place={fr(cvAward.place)} meta={cvAward.when} context={cvAward.context && fr(cvAward.context)} />
       </div>
     </section>
 
@@ -169,6 +182,40 @@ const skills = [...cvSkills, { title: "Langues", items: languages.map((language)
     gap: 1em 2em;
     padding-bottom: 1em;
     border-bottom: 0.16em solid var(--cv-ink);
+  }
+
+  /* Avec photo : elle prend la colonne des intitulés, le nom s'aligne sur le
+     contenu des rubriques. */
+  .cv-head--photo {
+    grid-template-columns: var(--cv-label) 1fr auto;
+    column-gap: var(--cv-gutter);
+  }
+
+  .cv-head--photo .cv-head__identity {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .cv-head--photo .cv-head__contact {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .cv-head__photo {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  /* En attendant la photo : le cadre seul, sans texte. */
+  .cv-head__photo--empty {
+    border: 1px solid var(--cv-line);
   }
 
   .cv-head__name {
