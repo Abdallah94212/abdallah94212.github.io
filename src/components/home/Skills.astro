@@ -41,7 +41,8 @@ const labelOf = (id: string) => evidence.find((item) => item.id === id)?.label ?
 
     <aside class="proof" aria-label="Où ces compétences ont été mises en pratique">
       <p class="proof__status label" data-proof-status>Mis en pratique dans</p>
-      <ul class="proof__list">
+      {/* Focusable : sur téléphone, la barre défile, et doit pouvoir défiler au clavier. */}
+      <ul class="proof__list" tabindex="0">
         {
           evidence.map((item) => (
             <li class="proof__item" data-evidence={item.id}>
@@ -183,6 +184,11 @@ const labelOf = (id: string) => evidence.find((item) => item.id === id)?.label ?
   .proof__list {
     display: grid;
     gap: 0.5rem;
+  }
+
+  /* Contour dessiné à l'intérieur : sur téléphone, la pilule coupe ce qui dépasse. */
+  .proof__list:focus-visible {
+    outline-offset: -3px;
   }
 
   .proof__item {
