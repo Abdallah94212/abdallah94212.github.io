@@ -1,6 +1,7 @@
-# Publie le site sur GitHub Pages à chaque push sur main, sans étape manuelle.
-# configure-pages fournit l'adresse et le chemin de base du dépôt : le même
-# workflow fonctionne quel que soit le dépôt qui publie.
+# Publie le site à chaque push sur main, sans étape manuelle : le site est
+# construit pour l'adresse que fournit GitHub Pages, puis poussé sur la
+# branche gh-pages, que Pages sert telle quelle (Source : Deploy from a branch).
+# Sans GitHub Actions, `npm run deploy` fait la même chose en local.
 name: Déploiement
 
 on:
@@ -9,35 +10,31 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
+  pages: read
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
       - id: pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Adresse du site publié
+      - run: npm ci
+      - name: Construire et publier sur gh-pages
         run: |
-          echo "SITE_URL=${{ steps.pages.outputs.origin }}" >> "$GITHUB_ENV"
-          echo "BASE_PATH=${{ steps.pages.outputs.base_path }}" >> "$GITHUB_ENV"
-      - uses: withastro/action@v6
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/deploy.mjs
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          DEPLOY_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
