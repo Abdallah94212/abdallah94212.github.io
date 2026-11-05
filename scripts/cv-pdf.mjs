@@ -16,7 +16,8 @@ let browser;
 try {
   browser = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch());
   const page = await browser.newPage();
-  await page.goto(`http://localhost:${server.port}/cv/`, { waitUntil: "networkidle" });
+  const base = (process.env.BASE_PATH ?? "").replace(/\/$/, "");
+  await page.goto(`http://localhost:${server.port}${base}/cv/`, { waitUntil: "networkidle" });
 
   // En média « print », seule la version professionnelle est affichée : on
   // attend que ses polices soient chargées avant d'imprimer.
