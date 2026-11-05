@@ -35,11 +35,16 @@ export type CaseBlock =
   | { type: "text"; title: string; paragraphs: string[]; points?: string[] }
   | { type: "media"; shots: Shot[] };
 
+/** Cadre du projet, confirmé par Abdallah : formation ou entreprise. */
+export type ProjectNature = "Projet académique" | "Projet professionnel";
+
 export interface Project {
   slug: string;
   title: string;
   kind: string;
-  context: string;
+  nature: ProjectNature;
+  /** Précision sur le cadre, quand elle apporte quelque chose. */
+  context?: string;
   pitch: string;
   stack: string[];
   repo: string;
@@ -51,6 +56,8 @@ export interface Project {
   status?: string;
   /** À compléter par Abdallah : sa contribution personnelle exacte. */
   role?: string;
+  /** « Ce que j'en retiens » : un apprentissage concret, propre au projet. */
+  takeaway: string;
   blocks: CaseBlock[];
 }
 
@@ -156,10 +163,12 @@ export const projects: Project[] = [
     slug: "f1",
     title: "Victory Vision Analytics",
     kind: "Data · Machine learning",
-    context: "Projet data",
+    nature: "Projet académique",
     pitch: "Six saisons de Formule 1 croisées avec la météo, pour estimer avant le départ qui gagnera et qui finira sur le podium.",
     stack: ["Python", "pandas", "scikit-learn", "Streamlit", "Plotly", "Jupyter Notebook", "JupyterLab"],
     repo: repo("F1"),
+    takeaway:
+      "Le modèle a été la partie la plus courte du travail. J’ai surtout appris à me méfier d’un modèle trop bon : une seule variable connue après la course suffit à fausser les prédictions.",
     tone: { bg: "#1a0f12", ink: "#f7eeef", muted: "#c9aeb2" },
     layout: "media-right",
     cover: shots.f1Simulator,
@@ -203,10 +212,13 @@ export const projects: Project[] = [
     slug: "scoolize",
     title: "Scoolize",
     kind: "Produit · UX · Full-stack",
-    context: "Projet en équipe de trois",
+    nature: "Projet académique",
+    context: "En équipe de trois",
     pitch: "Rendre lisibles les critères d’admission post-bac : un outil pour que les formations publient leurs attentes, un autre pour que les candidats voient s’ils y correspondent.",
     stack: ["Recherche UX", "HTML / CSS / JS", "Node.js", "Express", "PostgreSQL", "Prisma", "Docker"],
     repo: repo("scoolise-"),
+    takeaway:
+      "Une maquette ne prouve pas qu’un produit fonctionne : construire l’API derrière les écrans nous a obligés à valider chaque donnée côté serveur.",
     tone: { bg: "#0b2623", ink: "#ecf7f5", muted: "#9cc5bf" },
     layout: "media-left",
     cover: shots.scoolizeFiche,
@@ -216,7 +228,7 @@ export const projects: Project[] = [
         type: "text",
         title: "Le constat",
         paragraphs: [
-          "Projet pédagogique en équipe de trois, en réponse à un appel d’offres du ministère de l’Éducation. Point de départ : un audit de Parcoursup. Les critères d’examen des vœux existent, mais les candidats ont du mal à les lire, et les formations à les formaliser.",
+          "Projet académique en équipe de trois, en réponse à un appel d’offres du ministère de l’Éducation. Point de départ : un audit de Parcoursup. Les critères d’examen des vœux existent, mais les candidats ont du mal à les lire, et les formations à les formaliser.",
           "Scoolize ne remplace pas Parcoursup : il rend ces critères lisibles, avec deux produits qui partagent le même référentiel de compétences.",
         ],
       },
@@ -253,10 +265,13 @@ export const projects: Project[] = [
     slug: "i2m-site",
     title: "I2M Advisory",
     kind: "Web · Next.js",
-    context: "Site vitrine, non publié",
-    pitch: "Le site d’un cabinet de conseil data pour la finance : sobre, rapide et facile à enrichir.",
+    nature: "Projet professionnel",
+    context: "Site vitrine du cabinet, non\u00a0publié",
+    pitch: "Le site d’un cabinet de conseil data pour la finance, prévu pour accueillir de nouvelles expertises, des articles et des offres d’emploi sans réécrire de pages.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Framer Motion", "Zod"],
     repo: repo("i2m-advisory"),
+    takeaway:
+      "Un site d’entreprise doit pouvoir évoluer sans développeur, et la structure du code doit le permettre. Travailler pour un vrai cabinet, c’est aussi attendre des validations avant de publier.",
     tone: { bg: "#0d1426", ink: "#eef1f8", muted: "#a5afc6" },
     layout: "media-wide",
     cover: shots.i2mHome,
@@ -266,7 +281,7 @@ export const projects: Project[] = [
         type: "text",
         title: "Le besoin",
         paragraphs: [
-          "Le cabinet s’adresse aux directions data des banques, des sociétés de gestion et des assurances. Son site doit inspirer confiance en quelques secondes, puis s’enrichir sans effort : nouvelles expertises, articles, offres d’emploi.",
+          "Le cabinet s’adresse aux directions data des banques, des sociétés de gestion et des assurances. Son site le présente, et doit pouvoir accueillir de nouvelles expertises, des articles et des offres d’emploi sans que l’on réécrive les pages.",
         ],
       },
       { type: "media", shots: [shots.i2mExpertise] },
@@ -296,10 +311,12 @@ export const projects: Project[] = [
     slug: "soccer-stat",
     title: "Soccer Stat",
     kind: "Data · Visualisation",
-    context: "Projet data",
+    nature: "Projet académique",
     pitch: "Les joueurs des cinq grands championnats européens, nettoyés puis explorés par poste, par nation, par ligue et joueur par joueur.",
     stack: ["Python", "pandas", "NumPy", "Matplotlib", "Seaborn", "Streamlit"],
     repo: repo("soccer_stat"),
+    takeaway:
+      "Un jeu de données brut induit en erreur tant qu’il n’est pas nettoyé, et un chiffre seul ne dit rien sans point de comparaison.",
     tone: { bg: "#0e2117", ink: "#eef6f0", muted: "#a3c2ad" },
     layout: "media-right",
     cover: shots.soccerScorers,
@@ -328,18 +345,25 @@ export const projects: Project[] = [
 
 export interface ArchiveRepo {
   name: string;
+  nature: ProjectNature;
   text: string;
   stack: string;
   url: string;
 }
 
 export const archive: ArchiveRepo[] = [
-  { name: "Smart City", text: "Application mobile : carte, liste et fiche de stations.", stack: "Expo · React Native", url: repo("smart_city") },
-  { name: "Sneakers", text: "Boutique en deux parties : front React et back-office Strapi.", stack: "React · Vite · Strapi", url: repo("sneakers") },
-  { name: "REST API", text: "API d’articles avec lecture, création, modification et suppression.", stack: "Express · MySQL", url: repo("restAPI") },
-  { name: "Rush 2", text: "Catalogue de meubles : cartes produits, recherche et filtres.", stack: "HTML · CSS · JS", url: repo("rush2") },
-  { name: "Factsheet App", text: "Application Python organisée en modules d’interface, de mapping et de requêtes.", stack: "Python", url: repo("factsheet-app") },
-  { name: "Exercices Epitech", text: "Piscine MSc, bootcamp web et exercices quotidiens.", stack: "JavaScript · Python · Shell", url: "https://github.com/Abdallah94212?tab=repositories" },
+  { name: "Smart City", nature: "Projet académique", text: "Application mobile : carte, liste et fiche de stations.", stack: "Expo · React Native", url: repo("smart_city") },
+  { name: "Sneakers", nature: "Projet académique", text: "Boutique en deux parties : front React et back-office Strapi.", stack: "React · Vite · Strapi", url: repo("sneakers") },
+  { name: "REST API", nature: "Projet académique", text: "API d’articles avec lecture, création, modification et suppression.", stack: "Express · MySQL", url: repo("restAPI") },
+  { name: "Rush 2", nature: "Projet académique", text: "Catalogue de meubles : cartes produits, recherche et filtres.", stack: "HTML · CSS · JS", url: repo("rush2") },
+  {
+    name: "Factsheet App",
+    nature: "Projet professionnel",
+    text: "L’outil de données développé pendant mon stage chez I2M Advisory : imports vers SQL Server, tableaux de bord, factsheets en PDF.",
+    stack: "Python · Streamlit · SQL Server",
+    url: repo("factsheet-app"),
+  },
+  { name: "Exercices Epitech", nature: "Projet académique", text: "Piscine MSc, bootcamp web et exercices quotidiens.", stack: "JavaScript · Python · Shell", url: "https://github.com/Abdallah94212?tab=repositories" },
 ];
 
 export const projectBySlug = (slug: string) => projects.find((project) => project.slug === slug);

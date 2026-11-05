@@ -34,16 +34,20 @@ import { interests } from "../data/profile";
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: clamp(1rem, 2vw, 2rem);
-    align-items: baseline;
+    align-items: last baseline;
     padding-block: clamp(1rem, 2vw, 1.75rem);
     border-bottom: 1px solid var(--line);
   }
 
   /* Le mot s'élargit au survol : la police variable change de largeur sans
      déplacer le reste de la ligne. */
+  /* Taille calculée sur le mot le plus long (« mécaniques ») : il tient dans
+     sa colonne, même élargi au survol. */
   .interest__name {
     grid-column: 1 / 7;
-    font-size: clamp(3.75rem, 1.5rem + 9vw, 11rem);
+    font-size: clamp(3rem, 1rem + 5.6vw, 8.5rem);
+    /* Un mot par ligne (« Boxe / anglaise ») : la coupure ne bouge pas au survol. */
+    white-space: pre-line;
     font-weight: 780;
     font-stretch: 100%;
     line-height: 0.86;
@@ -66,7 +70,7 @@ import { interests } from "../data/profile";
 
   @media (hover: hover) and (pointer: fine) {
     .interest:hover .interest__name {
-      font-stretch: 125%;
+      font-stretch: 112%;
     }
   }
 

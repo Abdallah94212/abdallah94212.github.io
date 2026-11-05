@@ -1,4 +1,6 @@
-# Publie le site sur GitHub Pages à chaque push sur main.
+# Publie le site sur GitHub Pages à chaque push sur main, sans étape manuelle.
+# configure-pages fournit l'adresse et le chemin de base du dépôt : le même
+# workflow fonctionne quel que soit le dépôt qui publie.
 name: Déploiement
 
 on:
@@ -20,6 +22,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - id: pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Adresse du site publié
+        run: |
+          echo "SITE_URL=${{ steps.pages.outputs.origin }}" >> "$GITHUB_ENV"
+          echo "BASE_PATH=${{ steps.pages.outputs.base_path }}" >> "$GITHUB_ENV"
       - uses: withastro/action@v6
 
   deploy:

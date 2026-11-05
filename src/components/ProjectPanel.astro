@@ -17,8 +17,9 @@ const toneStyle = `--bg: ${project.tone.bg}; --ink: ${project.tone.ink}; --muted
   <div class="panel__inner wrap" data-panel-inner>
     <div class="panel__text">
       <p class="panel__meta label">
+        <span class="panel__nature">{project.nature}<span class="visually-hidden">,</span></span>
         <span>{project.kind}</span>
-        <span>{project.context}</span>
+        {project.context && <span>{project.context}</span>}
       </p>
       <h3 class="panel__title" id={`panel-${project.slug}`}>
         <a href={href} style={`view-transition-name: title-${project.slug}; view-transition-class: project-title`} data-reveal="title" data-astro-prefetch>{project.title}</a>
@@ -98,6 +99,11 @@ const toneStyle = `--bg: ${project.tone.bg}; --ink: ${project.tone.ink}; --muted
     flex-wrap: wrap;
     gap: 0.25rem 1.25rem;
     color: var(--muted);
+  }
+
+  /* Le cadre du projet (académique ou professionnel) se lit en premier. */
+  .panel__nature {
+    color: var(--ink);
   }
 
   .panel__title {

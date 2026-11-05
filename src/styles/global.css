@@ -13,6 +13,8 @@
   --accent: #2a45f2;
   --accent-ink: #f5f6f8;
   --danger: #c42f2f;
+  /* Le menu mobile est une surface inversée : il prend l'accent de l'autre thème. */
+  --menu-accent: #8094ff;
   --shadow: 0 30px 60px -30px rgb(12 14 19 / 35%);
 
   --font-sans: "Mona Sans Variable", "Helvetica Neue", Arial, sans-serif;
@@ -57,6 +59,7 @@
   --accent: #8094ff;
   --accent-ink: #0b0c10;
   --danger: #ff8577;
+  --menu-accent: #2a45f2;
   --shadow: 0 30px 60px -30px rgb(0 0 0 / 70%);
 }
 
@@ -73,6 +76,7 @@
     --accent: #8094ff;
     --accent-ink: #0b0c10;
     --danger: #ff8577;
+    --menu-accent: #2a45f2;
     --shadow: 0 30px 60px -30px rgb(0 0 0 / 70%);
   }
 }
@@ -217,6 +221,13 @@ button {
   font-size: var(--fs-small);
   text-decoration: none;
   transform: translateY(-180%);
+}
+
+/* Un élément révélé au défilement (data-reveal) s'affiche dès qu'il reçoit
+   le focus au clavier, sans attendre la fin de son apparition. */
+[data-reveal]:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 .skip-link:focus-visible {

@@ -1,0 +1,516 @@
+---
+/* Progression : ce que la formation, le Prix TF1, le stage chez I2M Advisory
+   et le Pré-MSc ont appris, dans l'ordre. Chaque chapitre tient en deux
+   colonnes : à gauche l'expérience (fixe pendant la lecture), à droite le
+   récit, dont le titre énonce la leçon. Les textes sont dans progression.ts. */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import MotionScript from "../components/MotionScript.astro";
+import { profile } from "../data/profile";
+import { chapters, progressionIntro, techIntro, techRows } from "../data/progression";
+import { fr } from "../lib/fr";
+import { url } from "../lib/url";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<BaseLayout
+  page="progression"
+  title={`Progression · ${profile.name}`}
+  description="Formation intensive, Prix national TF1, stage chez I2M Advisory, Pré-MSc à Epitech : comment chaque étape a construit une méthode de travail plus rigoureuse."
+>
+  <article class="progress">
+    <header class="progress__head wrap">
+      <p class="label progress__kicker">2024 → aujourd’hui</p>
+      <h1 class="section-title progress__title" data-reveal="title">Progression</h1>
+      <p class="progress__intro" data-reveal="fade">{fr(progressionIntro)}</p>
+    </header>
+
+    <nav class="progress__toc wrap" aria-label="Chapitres">
+      <ol>
+        {
+          chapters.map((chapter, index) => (
+            <li>
+              <a href={`#${chapter.id}`}>
+                <span class="progress__toc-n">{pad(index + 1)}</span> {chapter.short}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="#technique"><span class="progress__toc-n">{pad(chapters.length + 1)}</span> Technique</a>
+        </li>
+      </ol>
+    </nav>
+
+    {
+      chapters.map((chapter, index) => (
+        <section class="chapter wrap" id={chapter.id} aria-labelledby={`${chapter.id}-title`}>
+          <div class="chapter__meta">
+            <p class="chapter__n" aria-hidden="true">{pad(index + 1)}</p>
+            <p class="label chapter__when">{chapter.when}</p>
+            <h2 class="chapter__experience" id={`${chapter.id}-title`}>{chapter.experience}</h2>
+            <p class="chapter__place">{fr(chapter.place)}</p>
+            {chapter.techs.length > 0 && (
+              <ul class="chips chapter__techs" aria-label="Technologies">
+                {chapter.techs.map((tech) => (
+                  <li>{tech}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div class="chapter__story">
+            <h3 class="chapter__lesson" data-reveal="fade">
+              {chapter.lesson}
+            </h3>
+            <p class="chapter__context" data-reveal="fade">{fr(chapter.context)}</p>
+            <p class="chapter__demand" data-reveal="fade">{fr(chapter.demand)}</p>
+            {chapter.facts.length > 0 && (
+              <ul class="chapter__facts" data-reveal="fade">
+                {chapter.facts.map((fact) => (
+                  <li>{fr(fact)}</li>
+                ))}
+              </ul>
+            )}
+            {chapter.steps && (
+              <ol class="steps" aria-label="Les formats de la formation" data-reveal="fade">
+                {chapter.steps.map((step) => (
+                  <li class="steps__item">
+                    <span class="steps__dot" aria-hidden="true" />
+                    <p class="steps__name">{step.name}</p>
+                    <p class="steps__text">{fr(step.text)}</p>
+                  </li>
+                ))}
+              </ol>
+            )}
+            <div class="chapter__outcome" data-reveal="fade">
+              <p class="label">{chapter.outcomeLabel}</p>
+              <p class="chapter__outcome-text">{fr(chapter.outcome)}</p>
+            </div>
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="tech wrap" id="technique" aria-labelledby="technique-title">
+      <div class="tech__head">
+        <p class="chapter__n" aria-hidden="true">{pad(chapters.length + 1)}</p>
+        <h2 class="chapter__lesson" id="technique-title" data-reveal="fade">L’évolution technique</h2>
+        <p class="tech__intro" data-reveal="fade">{fr(techIntro)}</p>
+      </div>
+      <dl class="tech__rows">
+        {
+          techRows.map((row) => (
+            <div class="tech__row" data-reveal="fade">
+              <dt class="label">{row.domain}</dt>
+              <dd class="tech__lists">
+                <div>
+                  <p class="label tech__from">En formation</p>
+                  <ul class="tech__list">
+                    {row.school.map((tech) => (
+                      <li>{tech}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <p class="label tech__from">Ajouté en entreprise</p>
+                  <ul class="tech__list">
+                    {row.work.map((tech) => (
+                      <li>{tech}</li>
+                    ))}
+                  </ul>
+                </div>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <footer class="progress__end wrap" data-reveal="fade">
+      <p class="progress__end-text">Les projets montrent cette méthode en pratique ; le CV la résume en une page.</p>
+      <div class="progress__actions">
+        <a class="button" href={url("/#projets")}>Voir les projets <Icon name="arrow-right" /></a>
+        <a class="link" href={url("/cv/")}>Lire le CV <Icon name="arrow-right" /></a>
+      </div>
+    </footer>
+  </article>
+  <MotionScript />
+</BaseLayout>
+
+<style>
+  .progress {
+    padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 7rem));
+  }
+
+  /* ---------- En-tête ---------- */
+  .progress__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    align-items: end;
+  }
+
+  .progress__kicker {
+    grid-column: 1 / -1;
+    margin-bottom: 1.5rem;
+  }
+
+  .progress__title {
+    grid-column: 1 / 8;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .progress__intro {
+    grid-column: 8 / -1;
+    max-width: 34ch;
+    padding-bottom: 0.6rem;
+    font-size: var(--fs-lead);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  /* ---------- Sommaire ---------- */
+  .progress__toc {
+    margin-top: clamp(3rem, 7vw, 5.5rem);
+  }
+
+  .progress__toc ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2rem;
+    padding-block: 1rem;
+    border-block: 1px solid var(--line);
+  }
+
+  .progress__toc a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-size: var(--fs-small);
+    font-weight: 540;
+    text-decoration: none;
+    transition: color var(--dur-fast);
+  }
+
+  .progress__toc-n {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    color: var(--muted);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .progress__toc a:hover {
+      color: var(--accent);
+    }
+  }
+
+  /* ---------- Chapitres ---------- */
+  .chapter,
+  .tech {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    align-items: start;
+    padding-block: clamp(4rem, 8vw, 8rem);
+  }
+
+  .chapter + .chapter,
+  .tech {
+    border-top: 1px solid var(--line);
+  }
+
+  /* L'expérience reste visible pendant la lecture du récit. */
+  .chapter__meta {
+    grid-column: 1 / 5;
+    display: grid;
+    gap: 0.35rem;
+    justify-items: start;
+  }
+
+  /* Fixe seulement si la fenêtre est assez haute (en em : le zoom du texte
+     seul la désactive, pour ne rien cacher). */
+  @media (min-width: 901px) and (min-height: 40em) {
+    .chapter__meta {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+    }
+  }
+
+  .chapter__n {
+    font-size: clamp(2rem, 1.4rem + 2vw, 3.5rem);
+    font-weight: 740;
+    font-stretch: 118%;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .chapter__when {
+    margin-top: 0.75rem;
+  }
+
+  .chapter__experience {
+    font-size: clamp(1.3rem, 1.05rem + 0.8vw, 1.8rem);
+    font-weight: 680;
+    font-stretch: 106%;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  .chapter__place {
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .chapter__techs {
+    margin-top: 1.25rem;
+  }
+
+  .chapter__story {
+    grid-column: 6 / -1;
+    display: grid;
+    gap: 1.5rem;
+    max-width: 62ch;
+  }
+
+  .chapter__lesson {
+    font-size: var(--fs-h3);
+    font-weight: 720;
+    font-stretch: 112%;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .chapter__context {
+    font-size: var(--fs-lead);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+
+  .chapter__demand {
+    color: var(--ink-soft);
+  }
+
+  .chapter__facts {
+    display: grid;
+    gap: 0.6rem;
+    font-size: var(--fs-small);
+  }
+
+  .chapter__facts li {
+    position: relative;
+    padding-left: 1.1rem;
+  }
+
+  .chapter__facts li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 0.45rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .chapter__outcome {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .chapter__outcome-text {
+    font-size: var(--fs-lead);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  /* ---------- Frise des formats (chapitre 01) ---------- */
+  .steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding-top: 1.75rem;
+  }
+
+  .steps::before {
+    content: "";
+    position: absolute;
+    top: 0.4rem;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--line-strong);
+  }
+
+  .steps__item {
+    position: relative;
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+
+  .steps__dot {
+    position: absolute;
+    top: calc(-1.75rem + 0.4rem - 0.4rem);
+    left: 0;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--ink);
+  }
+
+  .steps__name {
+    font-weight: 650;
+  }
+
+  .steps__text {
+    font-size: var(--fs-small);
+    color: var(--muted);
+  }
+
+  /* ---------- Évolution technique ---------- */
+  .tech__head {
+    grid-column: 1 / 5;
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .tech__intro {
+    color: var(--ink-soft);
+    max-width: 34ch;
+  }
+
+  .tech__rows {
+    grid-column: 6 / -1;
+    max-width: 62ch;
+    border-top: 1px solid var(--line);
+  }
+
+  .tech__row {
+    display: grid;
+    grid-template-columns: 9em minmax(0, 1fr);
+    gap: 1rem 2rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Deux colonnes tant qu'elles ont la place, une seule sinon (zoom du texte). */
+  .tech__lists {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr));
+    gap: 1rem 2rem;
+  }
+
+  .tech__from {
+    margin-bottom: 0.35rem;
+  }
+
+  .tech__list {
+    font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+    font-weight: 560;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  /* Un nom ne se coupe jamais ; la ligne passe après la barre oblique. */
+  .tech__list li {
+    display: inline;
+    white-space: nowrap;
+  }
+
+  /* Séparateur visuel seulement : les lecteurs d'écran ne le lisent pas. */
+  .tech__list li:not(:last-child)::after {
+    content: " /";
+    content: " /" / "";
+    color: var(--muted);
+  }
+
+  .tech__list li:not(:last-child) {
+    margin-right: 0.3em;
+  }
+
+  /* ---------- Fin ---------- */
+  .progress__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    padding-block: clamp(3rem, 6vw, 5rem) var(--section);
+    border-top: 1px solid var(--line);
+  }
+
+  .progress__end-text {
+    max-width: 40ch;
+    font-size: var(--fs-lead);
+    line-height: 1.3;
+  }
+
+  .progress__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 900px) {
+    .progress__title,
+    .progress__intro,
+    .chapter__meta,
+    .chapter__story,
+    .tech__head,
+    .tech__rows {
+      grid-column: 1 / -1;
+    }
+
+    .progress__intro {
+      margin-top: 1.5rem;
+    }
+
+    .chapter__meta {
+      position: static;
+      margin-bottom: 2rem;
+    }
+
+    .tech__rows {
+      margin-top: 2rem;
+    }
+
+    /* La frise devient verticale, axe à gauche. */
+    .steps {
+      grid-template-columns: 1fr;
+      padding-top: 0;
+      padding-left: 1.75rem;
+    }
+
+    .steps::before {
+      top: 0.4rem;
+      bottom: 0.4rem;
+      left: 0.4rem;
+      right: auto;
+      width: 1px;
+      height: auto;
+    }
+
+    .steps__dot {
+      top: 0.2rem;
+      left: -1.75rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .tech__row,
+    .tech__lists {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

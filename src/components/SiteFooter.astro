@@ -13,9 +13,10 @@ const year = new Date().getFullYear();
       <ul>
         <li><a href={url("/#projets")}>Projets</a></li>
         <li><a href={url("/#parcours")}>Parcours</a></li>
-        <li><a href={url("/#competences")}>Compétences</a></li>
+        <li><a href={url("/progression/")}>Progression</a></li>
       </ul>
       <ul>
+        <li><a href={url("/#competences")}>Compétences</a></li>
         <li><a href={url("/#contact")}>Contact</a></li>
         <li><a href={url("/cv/")}>CV</a></li>
       </ul>
@@ -29,6 +30,9 @@ const year = new Date().getFullYear();
   <div class="wrap site-footer__bottom">
     <p>© {year} {profile.name}</p>
     <a class="link" href="#contenu" data-scroll-top>Haut de page <Icon name="arrow-up" /></a>
+    <p class="site-footer__credits label">
+      Polices Mona Sans, JetBrains Mono, VT323, Silkscreen (OFL) · Icônes Phosphor (MIT) · Logos Simple Icons (CC0), Devicon (MIT) · Logo © Epitech
+    </p>
   </div>
 </footer>
 
@@ -84,6 +88,7 @@ const year = new Date().getFullYear();
 
   .site-footer__bottom {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
@@ -92,6 +97,12 @@ const year = new Date().getFullYear();
     border-top: 1px solid var(--line);
     font-size: var(--fs-small);
     color: var(--muted);
+  }
+
+  /* Crédits des ressources : une ligne discrète, sous le reste. */
+  .site-footer__credits {
+    flex-basis: 100%;
+    text-wrap: pretty;
   }
 
   /* Téléphone : le monogramme plus petit, les liens sur trois colonnes de

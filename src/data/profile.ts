@@ -14,7 +14,6 @@ export const profile = {
   phone: "07\u00a085\u00a082\u00a088\u00a026",
   phoneHref: "+33785828826",
   location: "La Queue-en-Brie (94)",
-  licence: "Permis A2",
   github: "https://github.com/Abdallah94212",
   linkedin: "https://www.linkedin.com/in/abdallah-borji-b566aa343/",
   seo: {
@@ -26,7 +25,7 @@ export const profile = {
 
 /** Repères affichés sous le manifeste. */
 export const facts = [
-  { value: "6 mois", label: "Développeur logiciel data chez I2M Advisory, de janvier à juin 2026." },
+  { value: "6 mois", label: "Stage de développeur logiciel data chez I2M Advisory, de janvier à juin 2026." },
   { value: "Lauréat", label: "Prix national TF1, catégorie « Sécurité & Confidentialité », en 2025." },
   { value: "Epitech", label: "En Pré-MSc depuis 2026\u00a0: informatique et développement logiciel." },
 ] as const;
@@ -69,24 +68,24 @@ export const journey: JourneyItem[] = [
     text: "Premier contact avec le monde de l’entreprise : procédures, délais, confidentialité des informations.",
   },
   {
-    when: "2023",
+    when: "2024",
     kind: "Formation",
     title: "Baccalauréat général",
     place: "Lycée Samuel Champlain, Chennevières-sur-Marne",
   },
   {
-    when: "2024 - 2026",
+    when: "2024 – 2026",
     kind: "Formation",
     title: "Business & Technology Manager",
     place: "Epitech Digital School, Paris",
-    text: "Deux années du programme Master of Science (titre RNCP niveau 7) : management, digitalisation, marketing et gestion de projet.",
+    text: "Deux années du programme Master of Science (titre RNCP niveau 7) : management, digitalisation, gestion de projet.",
   },
   {
-    when: "2024 - 2025",
+    when: "2025",
     kind: "Expérience",
-    title: "Animateur BAFA",
+    title: "Animateur (BAFA)",
     place: "Aroéven, Champigny-sur-Marne",
-    text: "Formation BAFA en 2024, puis animateur en centre de loisirs pour des enfants de 3 à 6 ans : activités, sécurité, travail en équipe.",
+    text: "Titulaire du BAFA, animateur en centre de loisirs pour des enfants de 3 à 6 ans : activités, sécurité, travail en équipe.",
   },
   {
     when: "2025",
@@ -96,18 +95,18 @@ export const journey: JourneyItem[] = [
     text: "Concours national\u00a0: concevoir une page de confidentialité conforme au RGPD, gestion des cookies comprise, du contenu jusqu’au design. Catégorie Sécurité\u00a0& Confidentialité.",
   },
   {
-    when: "Janv. - juin 2026",
-    kind: "Expérience",
-    title: "Développeur logiciel Data",
+    when: "Janv. – juin 2026",
+    kind: "Stage",
+    title: "Développeur logiciel data",
     place: "I2M Advisory",
     featured: true,
-    text: "Six mois dans un cabinet de conseil data qui travaille pour de grands acteurs bancaires, dont Natixis.",
+    text: "Six mois de stage dans un cabinet de conseil data, sous-traitant de grands groupes bancaires (Natixis, BNP Paribas).",
     points: [
-      "Développement d’une interface de traitement, d’analyse et d’exploitation de données pour les clients du cabinet, en Python et Streamlit.",
-      "Requêtes et transformations sur SQL Server, environnements conteneurisés avec Docker.",
-      "Présent à chaque étape : besoin, conception, développement, tests, améliorations.",
+      "Développement d’une application Python et Streamlit, connectée à SQL Server, pour importer, analyser et restituer les données de portefeuilles des clients du cabinet.",
+      "Imports contrôlés avant écriture en base, tableau de bord des portefeuilles, factsheets en PDF, automatisation avec n8n.",
+      "Présent à chaque étape : besoin, développement, intégration, tests, corrections.",
     ],
-    tags: ["Python", "Streamlit", "SQL Server", "Docker"],
+    tags: ["Python", "Streamlit", "SQL Server", "Docker", "n8n"],
   },
   {
     when: "Depuis 2026",
@@ -139,8 +138,7 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
       { name: "JavaScript", usedIn: ["scoolize", "portfolio"] },
       { name: "HTML / CSS", usedIn: ["scoolize", "portfolio"] },
       { name: "Streamlit", usedIn: ["f1", "soccer-stat", "i2m-data"] },
-      { name: "React (notions)", usedIn: ["i2m-site"] },
-      { name: "Java", usedIn: ["epitech"] },
+      { name: "React", usedIn: ["i2m-site"] },
     ],
   },
   {
@@ -149,6 +147,7 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
       { name: "SQL & SQL Server", usedIn: ["i2m-data", "scoolize"] },
       { name: "pandas", usedIn: ["f1", "soccer-stat"] },
       { name: "Visualisation", usedIn: ["f1", "soccer-stat", "i2m-data"] },
+      { name: "Plotly", usedIn: ["f1", "i2m-data"] },
       { name: "Modèles prédictifs", usedIn: ["f1"] },
       { name: "Statistiques", usedIn: ["f1", "soccer-stat"] },
     ],
@@ -158,6 +157,7 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
     skills: [
       { name: "Git & GitHub", usedIn: ["f1", "scoolize", "i2m-site", "soccer-stat", "portfolio"] },
       { name: "Docker", usedIn: ["i2m-data", "scoolize"] },
+      { name: "n8n", usedIn: ["i2m-data"] },
       { name: "Figma", usedIn: ["scoolize"] },
       { name: "Jupyter", usedIn: ["f1"] },
       { name: "Framer", usedIn: ["epitech"] },
@@ -176,23 +176,22 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
 
 export const languages = [
   { name: "Anglais", level: "B2" },
-  { name: "Espagnol", level: "B1" },
 ] as const;
 
 export const interests = [
   {
-    name: "Boxe",
+    name: "Boxe\nanglaise",
     keyword: "En club, régulièrement.",
     text: "Pour l’effort, la technique et la discipline que ce sport impose.",
   },
   {
-    name: "Moto",
-    keyword: "Permis A2.",
-    text: "La conduite autant que la mécanique, et les évolutions techniques des deux-roues.",
+    name: "Sports\nmécaniques",
+    keyword: "Par passion.",
+    text: "La conduite autant que la mécanique, et les évolutions techniques qui les font progresser.",
   },
   {
-    name: "IA",
-    keyword: "Une veille régulière.",
-    text: "Je suis l’actualité de l’IA, de la data et du développement, et je teste les nouveaux outils.",
+    name: "Innovations",
+    keyword: "Par curiosité.",
+    text: "Comprendre comment fonctionnent les nouvelles technologies, et ce qu’elles changent dans les usages.",
   },
 ] as const;

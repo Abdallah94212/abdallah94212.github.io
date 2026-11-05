@@ -18,7 +18,17 @@ npm run validate   # validation HTML des pages générées (après un build)
 npm run cv:pdf     # build, puis génère le CV en PDF (public/CV-Abdallah-Borji.pdf)
 ```
 
-Le site est publié sur GitHub Pages, à l’adresse https://abdallah94212.github.io/ : chaque push sur `main` le reconstruit et le met en ligne (`.github/workflows/deploy.yml`, environ deux minutes). Pour changer d’adresse, modifier `site` dans `astro.config.mjs` (URL canoniques, aperçu des liens partagés, lien du portfolio dans le CV), puis régénérer le PDF du CV.
+## Publication
+
+Le site est publié sur GitHub Pages, sans aucune étape manuelle : chaque push sur `main` déclenche `.github/workflows/deploy.yml` (environ deux minutes), qui :
+
+1. récupère l’adresse et le chemin de base du site auprès de GitHub Pages (`actions/configure-pages`) ;
+2. construit le site avec Astro (`withastro/action`), en passant ces deux valeurs par les variables `SITE_URL` et `BASE_PATH` lues dans `astro.config.mjs` ;
+3. met le dossier `dist/` en ligne (`actions/deploy-pages`).
+
+Le même workflow fonctionne donc quel que soit le dépôt qui publie, à la racine d’un domaine comme dans un sous-dossier : tous les liens internes passent par `url()` (`src/lib/url.ts`), et le sitemap comme le `robots.txt` sont générés avec la bonne adresse. Dans les réglages du dépôt, *Settings › Pages › Source* doit être sur **GitHub Actions** (le workflow tente de l’activer lui-même).
+
+Sans ces variables, en local, le site prend l’adresse du portfolio personnel (https://abdallah94212.github.io/), qui est aussi le lien écrit dans le CV en PDF.
 
 ## Ce que contient le site
 
@@ -26,6 +36,7 @@ Le site est publié sur GitHub Pages, à l’adresse https://abdallah94212.githu
 | --- | --- |
 | `/` | Accueil : présentation, projets, parcours, compétences, centres d’intérêt et contact. |
 | `/projets/<slug>/` | Une étude de cas par projet, générée à partir des données. |
+| `/progression/` | Ce que j’ai appris au fil de l’année et comment j’ai progressé, étape par étape. |
 | `/cv/` | Le CV sur une page A4 : composition artistique à l’écran, document professionnel à l’impression et en PDF. |
 | `/404` | Page introuvable. |
 
@@ -53,17 +64,19 @@ Volontairement absents : React (aucun état complexe à gérer), Three.js ou Web
 src/
 ├── data/
 │   ├── profile.ts        Identité, parcours, compétences, langues, centres d’intérêt
+│   ├── progression.ts    Page Progression : étapes de l’année et technologies apprises
 │   ├── projects.ts       Projets, études de cas, captures et autres dépôts
 │   ├── cv.ts             Textes du CV (une page A4), versions courtes et logos
 │   └── logos.ts          Logos des langages et outils (Simple Icons, Devicon)
 ├── assets/projects/      Captures des projets (sources PNG, optimisées au build)
 ├── assets/brands/        Logo d’Epitech, gravé sur le socle de la maquette
+├── assets/portrait.jpg   Photo professionnelle (section À propos et CV)
 ├── layouts/
 │   └── BaseLayout.astro  <head>, SEO, thème, en-tête, pied de page, script principal
 ├── components/           Une section ou un élément réutilisable par fichier
 │   ├── Hero.astro        Accueil : nom, accroche, maquette
 │   ├── HeroScene.astro   La maquette isométrique et sa légende
-│   ├── About.astro       Manifeste et repères
+│   ├── About.astro       Photo, manifeste et repères
 │   ├── Projects.astro    Fiches projets empilées et autres dépôts
 │   ├── ProjectPanel.astro
 │   ├── Journey.astro     Parcours (frise horizontale sur grand écran)
@@ -77,7 +90,7 @@ src/
 │   ├── Logo.astro        Un logo de langage ou d’outil
 │   ├── MotionScript.astro  Ajoute la couche de mouvement à une page
 │   ├── Icon.astro, SiteHeader.astro, SiteFooter.astro
-├── pages/                index, cv, 404 et projets/[slug]
+├── pages/                index, progression, cv, 404, projets/[slug], sitemap.xml et robots.txt
 ├── scripts/
 │   ├── main.ts           Cœur, sur toutes les pages : thème, menu, ancres, contact (≈ 4 Ko)
 │   ├── motion.ts         Couche de mouvement, sur l’accueil et les études de cas (GSAP, Lenis)

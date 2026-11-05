@@ -11,14 +11,16 @@ import { url } from "../lib/url";
 interface Props {
   title?: string;
   description?: string;
-  page: "home" | "case" | "cv" | "404";
+  page: "home" | "progression" | "case" | "cv" | "404";
+  /** Page à tenir hors des moteurs de recherche (404) : ni indexée, ni canonique. */
+  noindex?: boolean;
   /** Couleurs du haut de page (fiches projets) : l'en-tête s'y adapte. */
   tone?: { bg: string; ink: string };
   jsonLd?: Record<string, unknown>;
 }
 
-const { title = profile.seo.title, description = profile.seo.description, page, tone, jsonLd } = Astro.props;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const { title = profile.seo.title, description = profile.seo.description, page, noindex = false, tone, jsonLd } = Astro.props;
+const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL(url("/og.png"), Astro.site).href : undefined;
 const toneStyle = tone ? `--top-bg: ${tone.bg}; --top-ink: ${tone.ink};` : undefined;
 ---
@@ -31,6 +33,7 @@ const toneStyle = tone ? `--top-bg: ${tone.bg}; --top-ink: ${tone.ink};` : undef
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="author" content={profile.name} />
     <meta name="theme-color" content="#f2f3f5" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)" />

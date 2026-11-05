@@ -4,17 +4,25 @@ import { profile } from "../data/profile";
 import { url } from "../lib/url";
 
 interface Props {
-  page: "home" | "case" | "cv" | "404";
+  page: "home" | "progression" | "case" | "cv" | "404";
 }
 
 const { page } = Astro.props;
-const sections = [
-  { id: "projets", label: "Projets" },
-  { id: "parcours", label: "Parcours" },
-  { id: "competences", label: "Compétences" },
-  { id: "contact", label: "Contact" },
-];
 const sectionHref = (id: string) => (page === "home" ? `#${id}` : url(`/#${id}`));
+
+/* Les sections de l'accueil, plus la page Progression. Sur l'accueil, le lien
+   de la section lue est signalé au défilement (header.ts, via data-nav-link) ;
+   ailleurs, la page en cours l'est dès le HTML : Projets sur une étude de cas,
+   Progression sur sa page. Le lien Progression n'a pas de data-nav-link :
+   header.ts lui retirerait son repère. */
+const links = [
+  { label: "Projets", href: sectionHref("projets"), section: "projets", current: page === "case" ? "true" : undefined },
+  { label: "Parcours", href: sectionHref("parcours"), section: "parcours" },
+  { label: "Progression", href: url("/progression/"), current: page === "progression" ? "page" : undefined },
+  { label: "Compétences", href: sectionHref("competences"), section: "competences" },
+  { label: "Contact", href: sectionHref("contact"), section: "contact" },
+] as const satisfies { label: string; href: string; section?: string; current?: "true" | "page" }[];
+const cvCurrent = page === "cv" ? "page" : undefined;
 ---
 
 <header class="site-header" data-header>
@@ -26,10 +34,10 @@ const sectionHref = (id: string) => (page === "home" ? `#${id}` : url(`/#${id}`)
     <nav class="site-nav" aria-label="Navigation principale">
       <ul>
         {
-          sections.map((section) => (
+          links.map((link) => (
             <li>
-              <a href={sectionHref(section.id)} data-nav-link={section.id}>
-                {section.label}
+              <a href={link.href} data-nav-link={"section" in link ? link.section : undefined} aria-current={"current" in link ? link.current : undefined}>
+                {link.label}
               </a>
             </li>
           ))
@@ -38,7 +46,7 @@ const sectionHref = (id: string) => (page === "home" ? `#${id}` : url(`/#${id}`)
     </nav>
 
     <div class="site-header__actions">
-      <a class="cv-link" href={url("/cv/")}>CV</a>
+      <a class="cv-link" href={url("/cv/")} aria-current={cvCurrent}>CV</a>
       <button class="icon-button" type="button" data-theme-toggle aria-label="Changer de thème">
         <Icon name="moon" class="theme-icon theme-icon--moon" />
         <Icon name="sun" class="theme-icon theme-icon--sun" />
@@ -55,15 +63,15 @@ const sectionHref = (id: string) => (page === "home" ? `#${id}` : url(`/#${id}`)
   <nav class="mobile-menu__nav wrap" aria-label="Navigation mobile">
     <ul>
       {
-        sections.map((section, index) => (
+        links.map((link, index) => (
           <li style={`--i: ${index}`}>
-            <a href={sectionHref(section.id)} data-menu-link>
-              {section.label}
+            <a href={link.href} data-menu-link aria-current={"current" in link ? link.current : undefined}>
+              {link.label}
             </a>
           </li>
         ))
       }
-      <li style={`--i: ${sections.length}`}><a href={url("/cv/")} data-menu-link>CV</a></li>
+      <li style={`--i: ${links.length}`}><a href={url("/cv/")} data-menu-link aria-current={cvCurrent}>CV</a></li>
     </ul>
     <div class="mobile-menu__footer">
       <a href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -186,7 +194,8 @@ const sectionHref = (id: string) => (page === "home" ? `#${id}` : url(`/#${id}`)
     transition: transform var(--dur) var(--ease-out);
   }
 
-  .site-nav a[aria-current="true"]::after {
+  /* Section lue sur l'accueil (« true »), ou page en cours (« page »). */
+  .site-nav a[aria-current]::after {
     transform: scaleX(1);
     transform-origin: left;
   }
@@ -217,6 +226,14 @@ const sectionHref = (id: string) => (page === "home" ? `#${id}` : url(`/#${id}`)
     transition:
       background-color var(--dur-fast),
       color var(--dur-fast);
+  }
+
+  /* Sur la page du CV, la pilule est pleine (son état de survol) : même
+     largeur, la navigation ne bouge pas. */
+  .cv-link[aria-current="page"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
   }
 
   .icon-button {
@@ -366,15 +383,42 @@ const sectionHref = (id: string) => (page === "home" ? `#${id}` : url(`/#${id}`)
     gap: 0.25rem;
   }
 
+  /* « Compétences », le mot le plus long, tient sur une ligne dès 320 px. */
   .mobile-menu ul a {
     display: block;
+    overflow-wrap: break-word;
     padding-block: 0.15rem;
-    font-size: clamp(2.75rem, 13vw, 5rem);
+    font-size: clamp(2.5rem, 12.4vw, 5rem);
     font-weight: 760;
     font-stretch: 118%;
     letter-spacing: -0.045em;
     line-height: 1.05;
     text-decoration: none;
+  }
+
+  /* Menu ouvert : le point de « ab. » prend le même bleu que celui de la
+     page en cours (--menu-accent, l'accent de l'autre thème). */
+  :global(html.menu-open) .wordmark__dot {
+    color: var(--menu-accent);
+  }
+
+  /* Sur le fond inversé, l'accent du thème manque de contraste : l'anneau de
+     focus prend la couleur du texte. */
+  .mobile-menu :focus-visible,
+  :global(html.menu-open) .site-header :focus-visible {
+    outline-color: currentColor;
+  }
+
+  /* La page en cours finit par un point, comme « ab. » et « Borji. ». Dessiné
+     en CSS : il ne s'ajoute pas au nom du lien. */
+  .mobile-menu ul a[aria-current]::after {
+    content: "";
+    display: inline-block;
+    width: 0.16em;
+    height: 0.16em;
+    margin-left: 0.04em;
+    border-radius: 50%;
+    background: var(--menu-accent);
   }
 
   .mobile-menu__footer {
@@ -386,6 +430,15 @@ const sectionHref = (id: string) => (page === "home" ? `#${id}` : url(`/#${id}`)
   .mobile-menu__social {
     display: flex;
     gap: 1.5rem;
+  }
+
+  /* Couleurs forcées (contraste élevé) : les repères dessinés restent visibles. */
+  @media (forced-colors: active) {
+    .site-nav a::after,
+    .mobile-menu ul a[aria-current]::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
   }
 
   @media (max-width: 900px) {

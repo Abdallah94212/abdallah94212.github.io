@@ -24,7 +24,10 @@ import { archive, projects } from "../data/projects";
         archive.map((repo) => (
           <li>
             <a class="archive__row" href={repo.url} target="_blank" rel="noopener noreferrer">
-              <span class="archive__name">{repo.name}</span>
+              <span class="archive__head">
+                <span class="archive__name">{repo.name}</span>
+                <span class="archive__nature label">{repo.nature}<span class="visually-hidden">.</span></span>
+              </span>
               <span class="archive__text">{repo.text}</span>
               <span class="archive__stack label">{repo.stack}</span>
               <Icon name="arrow-up-right" class="archive__icon" />
@@ -120,6 +123,12 @@ import { archive, projects } from "../data/projects";
     font-size: var(--fs-small);
   }
 
+  /* Le cadre du dépôt, discret, sous son nom. */
+  .archive__head {
+    display: grid;
+    gap: 0.35rem;
+  }
+
   .archive__row :global(.archive__icon) {
     align-self: center;
     font-size: 1.25rem;
@@ -136,9 +145,11 @@ import { archive, projects } from "../data/projects";
     }
 
     .archive__row:hover .archive__text,
+    .archive__row:hover .archive__nature,
     .archive__row:hover .archive__stack {
       color: color-mix(in srgb, var(--bg) 70%, transparent);
     }
+
 
     .archive__row:hover :global(.archive__icon) {
       transform: translate(3px, -3px);
