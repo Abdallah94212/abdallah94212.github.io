@@ -26,16 +26,17 @@ Toutes les pages partagent le même en-tête (menu complet sur ordinateur, menu 
 | [GSAP](https://gsap.com) et [Lenis](https://lenis.darkroom.engineering) | Animations liées au défilement et défilement doux, désactivés si le système demande moins de mouvement. |
 | [Web3Forms](https://web3forms.com) | Envoi du formulaire de contact par e-mail, sans serveur à maintenir. |
 | [Playwright](https://playwright.dev) | Génération du CV en PDF à partir de la page `/cv/` (développement uniquement). |
-| GitHub Actions et GitHub Pages | Build et publication automatiques. |
+| GitHub Pages et GitHub Actions | Hébergement depuis la branche `gh-pages`, mise à jour automatique à chaque push. |
 
 Le site fonctionne sans JavaScript : le contenu est entièrement présent dans le HTML généré. Les scripts ajoutent le thème, le menu mobile, l’envoi du formulaire et les animations.
 
 ## Organisation du dépôt
 
 ```text
-.github/workflows/deploy.yml   Build et publication sur GitHub Pages
+.github/workflows/deploy.yml   Publication automatique à chaque push sur main
 public/                        Fichiers servis tels quels : CV en PDF, favicon, image de partage
 scripts/cv-pdf.mjs             Génère public/CV-Abdallah-Borji.pdf
+scripts/deploy.mjs             Construit le site et le publie sur la branche gh-pages
 src/
 ├── data/                      Tout le contenu du site
 │   ├── profile.ts             Identité, parcours, compétences, langues, centres d’intérêt
@@ -74,6 +75,7 @@ npm run preview    # sert dist/ pour vérifier le build
 npm run check      # vérification TypeScript et Astro
 npm run validate   # validation HTML des pages générées (après un build)
 npm run cv:pdf     # build, puis génère le CV en PDF
+npm run deploy     # build, puis publie le site sur la branche gh-pages
 ```
 
 ## Le CV
@@ -87,15 +89,16 @@ Le PDF proposé au téléchargement est généré par `npm run cv:pdf`, qui impr
 
 ## Déploiement
 
-Chaque push sur `main` déclenche `.github/workflows/deploy.yml`, sans étape manuelle :
+Le site est servi par GitHub Pages depuis la branche `gh-pages` (*Settings › Pages › Source : Deploy from a branch*, branche `gh-pages`, dossier `/`). Cette branche ne contient que le site construit ; GitHub le met en ligne dès qu’elle change.
 
-1. `actions/configure-pages` fournit l’adresse et le chemin de base du site publié ;
-2. `withastro/action` construit le site, avec ces valeurs transmises par `SITE_URL` et `BASE_PATH` (lues dans `astro.config.mjs`) ;
-3. `actions/deploy-pages` met `dist/` en ligne.
+Elle est mise à jour par `scripts/deploy.mjs`, qui construit le site pour son adresse publique puis pousse le résultat sur `gh-pages` :
 
-Tous les liens internes passent par `url()` (`src/lib/url.ts`) : le site fonctionne à la racine d’un domaine comme dans un sous-dossier. Dans les réglages du dépôt, *Settings › Pages › Source* doit être sur **GitHub Actions**.
+- **automatiquement**, à chaque push sur `main`, par le workflow `.github/workflows/deploy.yml` (l’adresse et le chemin de base sont fournis par `actions/configure-pages`) ;
+- **à la main**, avec `npm run deploy`, si GitHub Actions n’est pas disponible. Variables utiles : `DEPLOY_REMOTE` (remote git visé, `origin` par défaut) et `PAGES_URL` (adresse du site).
 
-En local, sans ces variables, l’adresse par défaut est celle du portfolio personnel, https://abdallah94212.github.io/.
+Tous les liens internes passent par `url()` (`src/lib/url.ts`) : le site fonctionne à la racine d’un domaine comme dans un sous-dossier. Le sitemap et le `robots.txt` sont générés avec l’adresse de publication.
+
+En novembre 2026, les exécutions de GitHub Actions de l’organisation Epitech sont refusées par GitHub pour un problème de facturation du compte : en attendant, la publication se fait avec `npm run deploy`.
 
 ## Accessibilité et référencement
 
