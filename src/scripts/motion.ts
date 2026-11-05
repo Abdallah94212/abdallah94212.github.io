@@ -1,6 +1,6 @@
 /* Couche de mouvement : défilement doux et animations liées au scroll.
    Elle attend les polices pour découper les lignes au bon endroit. */
-import { ScrollTrigger, fontsReady } from "./lib/motion";
+import { ScrollTrigger, fontsReady } from "./lib/gsap";
 import { restoreHashPosition } from "./lib/scroll";
 import { initSmoothScroll } from "./modules/smooth-scroll";
 import { initHeaderHide } from "./modules/header-hide";

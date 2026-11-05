@@ -2,7 +2,7 @@
    suivante la recouvre, en reculant légèrement dans l'ombre. Les captures
    glissent un peu dans leur cadre pendant l'arrivée de la fiche.
    Sans JS, l'empilement repose sur position: sticky (voir ProjectPanel). */
-import { DESKTOP_MOTION, MOTION_OK, ScrollTrigger, gsap } from "../lib/motion";
+import { DESKTOP_MOTION, MOTION_OK, ScrollTrigger, gsap } from "../lib/gsap";
 import { glideTo, scrollTarget, scrollToPosition, setWheelBrake } from "../lib/scroll";
 
 /* Réglages de l'accroche entre deux fiches (en fraction de hauteur d'écran). */
@@ -16,6 +16,7 @@ export function initProjects() {
   const stack = document.querySelector<HTMLElement>("[data-project-stack]");
   if (!stack) return;
   const panels = gsap.utils.toArray<HTMLElement>(stack.querySelectorAll("[data-panel]"));
+  if (panels.length < 2) return;
   const mm = gsap.matchMedia();
 
   mm.add(DESKTOP_MOTION, () => {

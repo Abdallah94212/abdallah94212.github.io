@@ -4,7 +4,7 @@
    légende est à l'écran, et jamais pendant qu'on la survole (ou qu'un doigt
    appuie dessus), pour lire une étape tranquillement. Au survol, l'étape et
    son objet ressortent. */
-import { hasFinePointer, prefersReducedMotion } from "../lib/preferences";
+import { NARROW_LAYOUT, hasFinePointer, prefersReducedMotion } from "../lib/preferences";
 
 export function initHeroScene() {
   const scene = document.querySelector<HTMLElement>("[data-scene]");
@@ -65,7 +65,7 @@ export function initHeroScene() {
      apparaissent repartent de zéro. Une fois prêtes, on les recale toutes
      sur celle du point. */
   const tracks = () => document.getAnimations().filter((animation): animation is CSSAnimation => animation instanceof CSSAnimation && animation.animationName.startsWith("hs-"));
-  window.matchMedia("(max-width: 900px)").addEventListener("change", () => {
+  window.matchMedia(NARROW_LAYOUT).addEventListener("change", () => {
     void Promise.allSettled(tracks().map((track) => track.ready)).then(() => {
       const current = tracks();
       const clock = current.find((track) => track.animationName === "hs-dot-x")?.currentTime;

@@ -1,7 +1,8 @@
 /* Accueil : l'entrée en scène est en CSS (Hero.astro). Ce module ajoute la
    graisse qui suit le pointeur sur le nom, et la sortie progressive au
    défilement. */
-import { gsap, hasFinePointer, prefersReducedMotion } from "../lib/motion";
+import { gsap, hasFinePointer, prefersReducedMotion } from "../lib/gsap";
+import { WIDE_LAYOUT } from "../lib/preferences";
 
 export function initHero() {
   const hero = document.querySelector<HTMLElement>("[data-hero]");
@@ -87,7 +88,7 @@ function initNameFocus(hero: HTMLElement, chars: HTMLElement[], shine: HTMLEleme
    coupure. */
 function initScrollOut(hero: HTMLElement) {
   const mm = gsap.matchMedia();
-  mm.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
+  mm.add(`${WIDE_LAYOUT} and (prefers-reduced-motion: no-preference)`, () => {
     const tl = gsap
       .timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } })
       .to(hero.querySelector(".hero__line--first"), { xPercent: -7, ease: "none" }, 0)

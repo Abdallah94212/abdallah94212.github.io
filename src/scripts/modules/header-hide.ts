@@ -1,7 +1,7 @@
 /* Sur les pages longues, l'en-tête s'efface pendant la lecture (défilement vers
    le bas) et revient dès qu'on remonte. Le sens du défilement vient de
    ScrollTrigger, déjà présent pour les animations. */
-import { ScrollTrigger } from "../lib/motion";
+import { ScrollTrigger } from "../lib/gsap";
 
 export function initHeaderHide() {
   const header = document.querySelector<HTMLElement>("[data-header]");

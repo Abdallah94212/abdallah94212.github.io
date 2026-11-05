@@ -1,6 +1,7 @@
 /* Menu plein écran sur mobile : focus piégé dans le menu, fermeture avec
    Échap, défilement de la page bloqué tant qu'il est ouvert. Les transitions
    d'ouverture et de fermeture sont en CSS (voir SiteHeader.astro). */
+import { WIDE_LAYOUT } from "../lib/preferences";
 import { lockScroll, unlockScroll } from "../lib/scroll";
 
 export function initMenu() {
@@ -63,7 +64,7 @@ export function initMenu() {
   });
 
   // Le menu n'existe que sur petit écran : on le referme si la fenêtre s'élargit.
-  window.matchMedia("(min-width: 901px)").addEventListener("change", (event) => {
+  window.matchMedia(WIDE_LAYOUT).addEventListener("change", (event) => {
     if (event.matches) setOpen(false, { restoreFocus: false });
   });
 }

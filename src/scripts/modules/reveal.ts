@@ -5,14 +5,14 @@
    - rule  : un filet se trace de gauche à droite.
    Chaque élément n'apparaît qu'une fois. Sans JS ou en mouvement réduit,
    tout est simplement visible. */
-import { gsap, ScrollTrigger, SplitText, prefersReducedMotion } from "../lib/motion";
+import { gsap, ScrollTrigger, SplitText, prefersReducedMotion } from "../lib/gsap";
 
 const START = "top 86%";
 
-export function initReveals(scope: ParentNode = document) {
+export function initReveals() {
   if (prefersReducedMotion()) return;
 
-  scope.querySelectorAll<HTMLElement>("[data-reveal='title']").forEach((title) => {
+  document.querySelectorAll<HTMLElement>("[data-reveal='title']").forEach((title) => {
     // aria "none" : le découpage en lignes ne change rien pour les lecteurs
     // d'écran, et les liens contenus dans le titre restent accessibles.
     const split = SplitText.create(title, { type: "lines", mask: "lines", aria: "none" });
@@ -26,7 +26,7 @@ export function initReveals(scope: ParentNode = document) {
     });
   });
 
-  const fades = gsap.utils.toArray<HTMLElement>(scope.querySelectorAll("[data-reveal='fade']"));
+  const fades = gsap.utils.toArray<HTMLElement>(document.querySelectorAll("[data-reveal='fade']"));
   gsap.set(fades, { opacity: 0, y: 28 });
   ScrollTrigger.batch(fades, {
     start: START,
@@ -34,7 +34,7 @@ export function initReveals(scope: ParentNode = document) {
     onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 1.1, stagger: 0.09, overwrite: true, clearProps: "transform" }),
   });
 
-  scope.querySelectorAll<HTMLElement>("[data-reveal='media']").forEach((media) => {
+  document.querySelectorAll<HTMLElement>("[data-reveal='media']").forEach((media) => {
     const frames = media.querySelectorAll<HTMLElement>(".shot__viewport");
     gsap.fromTo(
       frames,
@@ -50,7 +50,7 @@ export function initReveals(scope: ParentNode = document) {
     );
   });
 
-  scope.querySelectorAll<HTMLElement>("[data-reveal='rule']").forEach((rule) => {
+  document.querySelectorAll<HTMLElement>("[data-reveal='rule']").forEach((rule) => {
     gsap.fromTo(rule, { "--rule": 0 }, { "--rule": 1, duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: rule, start: START, once: true } });
   });
 }

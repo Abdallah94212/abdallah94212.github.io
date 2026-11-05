@@ -2,7 +2,7 @@
    la fait avancer horizontalement, du plus ancien au plus récent. Chaque étape
    s'allume quand elle est atteinte, comme le trait qui se remplit.
    Ailleurs, la frise reste verticale. */
-import { DESKTOP_MOTION, ScrollTrigger, gsap } from "../lib/motion";
+import { DESKTOP_MOTION, ScrollTrigger, gsap } from "../lib/gsap";
 
 export function initJourney() {
   const section = document.querySelector<HTMLElement>("[data-journey]");

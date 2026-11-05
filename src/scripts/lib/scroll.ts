@@ -32,7 +32,7 @@ export function wheelBrake(deltaY: number) {
   return brake ? brake(deltaY) : 1;
 }
 
-export function scrollToElement(target: HTMLElement, immediate = false) {
+function scrollToElement(target: HTMLElement, immediate = false) {
   if (smooth) smooth.scrollTo(target, { immediate });
   else target.scrollIntoView({ behavior: immediate || prefersReducedMotion() ? "auto" : "smooth" });
 }

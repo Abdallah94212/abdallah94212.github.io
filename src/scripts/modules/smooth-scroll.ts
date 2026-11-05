@@ -2,7 +2,7 @@
    animations liées au scroll suivent exactement la même position.
    Désactivé si l'utilisateur préfère réduire les animations. */
 import Lenis from "lenis";
-import { gsap, ScrollTrigger, prefersReducedMotion } from "../lib/motion";
+import { gsap, ScrollTrigger, prefersReducedMotion } from "../lib/gsap";
 import { setSmoothScroller, wheelBrake } from "../lib/scroll";
 
 export function initSmoothScroll() {
