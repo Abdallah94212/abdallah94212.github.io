@@ -12,13 +12,11 @@ import "@fontsource/jetbrains-mono/latin-500.css";
 import { Image } from "astro:assets";
 import CvEntry from "./CvEntry.astro";
 import { languages, profile } from "../../data/profile";
-import { projectBySlug } from "../../data/projects";
-import { cvAward, cvEducation, cvExperience, cvHeadline, cvInterests, cvOtherProjects, cvPhoto, cvProjects, cvSkills, cvSummary } from "../../data/cv";
+import { cvAward, cvEducation, cvExperience, cvHeadline, cvInterests, cvOtherProjects, cvPhoto, cvProjectEntries, cvSkills, cvSummary } from "../../data/cv";
 import { fr } from "../../lib/fr";
-import { url } from "../../lib/url";
+import { absoluteUrl, shortUrl } from "../../lib/url";
 
-const shortUrl = (href: string) => href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-const site = Astro.site ? new URL(url("/"), Astro.site).href : undefined;
+const site = absoluteUrl("/", Astro.site);
 const contacts = [
   { text: profile.email, href: `mailto:${profile.email}` },
   { text: profile.phone, href: `tel:${profile.phoneHref}` },
@@ -28,21 +26,13 @@ const contacts = [
   ...(site ? [{ text: shortUrl(site), href: site }] : []),
 ];
 
-const projects = cvProjects.map((item) => {
-  const project = projectBySlug(item.slug);
-  if (!project) throw new Error(`Projet introuvable : ${item.slug}`);
-  return { ...item, title: project.title, repo: project.repo };
-});
-
-// La photo se place dans la colonne des intitulés ; sans photo, le cadre seul (voir cv.ts).
-const photoSlot = Boolean(cvPhoto.image) || cvPhoto.showEmptySlot;
 
 const skills = [...cvSkills, { title: "Langues", items: languages.map((language) => `${language.name} (${language.level})`).join(", ") }];
 ---
 
 <div class="cv-print">
   <article class="cv" aria-labelledby="cv-name">
-    <header class:list={["cv-head", { "cv-head--photo": photoSlot }]}>
+    <header class:list={["cv-head", { "cv-head--photo": cvPhoto.image }]}>
       <div class="cv-head__identity">
         <h1 class="cv-head__name" id="cv-name">{profile.name}</h1>
         <p class="cv-head__status">{cvHeadline.status}</p>
@@ -53,14 +43,7 @@ const skills = [...cvSkills, { title: "Langues", items: languages.map((language)
         {contacts.map((contact) => <li>{contact.href ? <a href={contact.href}>{contact.text}</a> : contact.text}</li>)}
       </ul>
       {/* Après le texte dans le document : l'ordre de lecture des logiciels de recrutement ne change pas. */}
-      {
-        photoSlot &&
-          (cvPhoto.image ? (
-            <Image class="cv-head__photo" src={cvPhoto.image} alt={cvPhoto.alt} width={400} height={500} format="jpg" quality={82} loading="eager" />
-          ) : (
-            <div class="cv-head__photo cv-head__photo--empty" aria-hidden="true" />
-          ))
-      }
+      {cvPhoto.image && <Image class="cv-head__photo" src={cvPhoto.image} alt={cvPhoto.alt} width={400} height={500} format="jpg" quality={82} loading="eager" />}
     </header>
 
     <section class="cv-section">
@@ -84,7 +67,7 @@ const skills = [...cvSkills, { title: "Langues", items: languages.map((language)
     <section class="cv-section">
       <h2 id="cv-projets">Projets</h2>
       <div class="cv-section__body">
-        {projects.map((project) => <CvEntry title={project.title} href={project.repo} place={project.subtitle} meta={project.stack} context={fr(project.text)} />)}
+        {cvProjectEntries.map((project) => <CvEntry title={project.title} href={project.repo} place={project.subtitle} meta={project.stack} context={fr(project.text)} />)}
         <p class="cv-other"><strong>Autres projets</strong>{"\u00a0· "}{cvOtherProjects}</p>
       </div>
     </section>
@@ -211,11 +194,6 @@ const skills = [...cvSkills, { title: "Langues", items: languages.map((language)
     aspect-ratio: 4 / 5;
     object-fit: cover;
     border-radius: 10px;
-  }
-
-  /* En attendant la photo : le cadre seul, sans texte. */
-  .cv-head__photo--empty {
-    border: 1px solid var(--cv-line);
   }
 
   .cv-head__name {

@@ -6,3 +6,9 @@ export function url(path = "/") {
 }
 
 export const projectUrl = (slug: string) => url(`/projets/${slug}/`);
+
+/** Adresse complète d'une page du site, à partir de `Astro.site`. */
+export const absoluteUrl = (path: string, site: URL | undefined) => (site ? new URL(url(path), site).href : undefined);
+
+/** Adresse sans protocole, ni « www. », ni barre finale : « github.com/nom ». */
+export const shortUrl = (href: string) => href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");

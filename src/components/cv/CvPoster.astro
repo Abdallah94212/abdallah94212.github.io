@@ -18,21 +18,12 @@ import { Image } from "astro:assets";
 import QRCode from "qrcode";
 import Logo from "../ui/Logo.astro";
 import { languages, profile, skillGroups } from "../../data/profile";
-import { projectBySlug } from "../../data/projects";
-import { cvAward, cvEducation, cvExperience, cvHeadline, cvInterests, cvMethods, cvPhoto, cvProjects, cvSummaryBrief, cvToolbox } from "../../data/cv";
+import { cvAward, cvEducation, cvExperience, cvHeadline, cvInterests, cvMethods, cvPhoto, cvProjectEntries, cvSummaryBrief, cvToolbox } from "../../data/cv";
 import { fr } from "../../lib/fr";
-import { projectUrl, url } from "../../lib/url";
+import { absoluteUrl, projectUrl, shortUrl } from "../../lib/url";
 
-const site = Astro.site ? new URL(url("/"), Astro.site).href : undefined;
-// Photo d'identité dans la fenêtre « Fiche » ; sans photo, le cadre seul (voir cv.ts).
-const photoSlot = Boolean(cvPhoto.image) || cvPhoto.showEmptySlot;
-const shortUrl = (href: string) => href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-
-const projects = cvProjects.map((item, index) => {
-  const project = projectBySlug(item.slug);
-  if (!project) throw new Error(`Projet introuvable : ${item.slug}`);
-  return { ...item, index: String(index + 1).padStart(2, "0"), title: project.title, href: projectUrl(item.slug) };
-});
+const site = absoluteUrl("/", Astro.site);
+const projects = cvProjectEntries.map((entry) => ({ ...entry, href: projectUrl(entry.slug) }));
 
 /* ---------- Fiche d'identité ---------- */
 const fiche = [
@@ -154,15 +145,11 @@ const sparkle = "M0 -1C.1 -.1 .1 -.1 1 0C.1 .1 .1 .1 0 1C-.1 .1 -.1 .1 -1 0C-.1 
 
   <section class="win p-fiche" aria-labelledby="p-fiche-title">
     <header class="win__bar"><h2 id="p-fiche-title">Fiche</h2><span class="win__ctrl" aria-hidden="true"><i></i><i></i><i></i></span></header>
-    <div class:list={["fiche-body", { "fiche-body--photo": photoSlot }]}>
+    <div class:list={["fiche-body", { "fiche-body--photo": cvPhoto.image }]}>
       {
-        photoSlot && (
+        cvPhoto.image && (
           <div class="fiche__photo">
-            {cvPhoto.image ? (
-              <Image src={cvPhoto.image} alt={cvPhoto.alt} width={96} densities={[1, 2, 3]} loading="eager" />
-            ) : (
-              <span class="fiche__photo-empty" aria-hidden="true">Photo</span>
-            )}
+            <Image src={cvPhoto.image} alt={cvPhoto.alt} width={96} densities={[1, 2, 3]} loading="eager" />
           </div>
         )
       }
@@ -285,7 +272,7 @@ const sparkle = "M0 -1C.1 -.1 .1 -.1 1 0C.1 .1 .1 .1 0 1C-.1 .1 -.1 .1 -1 0C-.1 
       {
         projects.map((project) => (
           <article class="project">
-            <span class="project__index" aria-hidden="true">{project.index}</span>
+            <span class="project__index" aria-hidden="true">{project.number}</span>
             <h3 class="project__title">
               <a href={project.href}>{project.title}</a>
             </h3>
@@ -332,10 +319,7 @@ const sparkle = "M0 -1C.1 -.1 .1 -.1 1 0C.1 .1 .1 .1 0 1C-.1 .1 -.1 .1 -1 0C-.1 
                   <span class="tool__tile">
                     <Logo name={item.logo} />
                   </span>
-                  <span class="tool__name">
-                    {item.name}
-                    {item.note && <small>{item.note}</small>}
-                  </span>
+                  <span class="tool__name">{item.name}</span>
                 </li>
               ))}
             </ul>
@@ -706,14 +690,6 @@ const sparkle = "M0 -1C.1 -.1 .1 -.1 1 0C.1 .1 .1 .1 0 1C-.1 .1 -.1 .1 -1 0C-.1 
     object-fit: cover;
     filter: grayscale(1) contrast(1.1);
     mix-blend-mode: screen;
-  }
-
-  .fiche__photo-empty {
-    font-family: var(--micro);
-    font-size: var(--t-micro);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--lilac);
   }
 
   .fiche {
@@ -1273,15 +1249,6 @@ const sparkle = "M0 -1C.1 -.1 .1 -.1 1 0C.1 .1 .1 .1 0 1C-.1 .1 -.1 .1 -1 0C-.1 
     font-family: var(--pixel);
     font-size: calc(3.1 * var(--u));
     line-height: 0.85;
-  }
-
-  .tool__name small {
-    font-family: var(--micro);
-    font-size: calc(1.5 * var(--u));
-    line-height: 1.2;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--lilac);
   }
 
   .toolbox__methods {

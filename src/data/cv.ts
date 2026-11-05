@@ -7,6 +7,7 @@
 import type { ImageMetadata } from "astro";
 import type { LogoName } from "./logos";
 import portrait from "../assets/portrait.jpg";
+import { projectBySlug } from "./projects";
 
 export const cvHeadline = {
   status: "Étudiant en informatique à Epitech (Pré-MSc)",
@@ -21,18 +22,14 @@ export const cvSummary =
 export const cvSummaryBrief =
   "Étudiant en Pré-MSc à Epitech, j’analyse les données, je conçois des interfaces et je développe des solutions adaptées aux besoins. Après six mois de stage chez I2M Advisory, je recherche une alternance de janvier à août 2027.";
 
-/** Photo professionnelle des deux CV. Pour l'ajouter : placer le fichier dans
-    src/assets/ (format 4:5, 800 × 1000 px), l'importer ici et le passer à
-    `image`. Sans photo, `showEmptySlot` affiche l'emplacement seul, pour
-    valider la mise en page : un cadre vide dans le PDF, un cadre marqué
-    « Photo » sur l'affiche. À passer à false si l'on publie sans photo. */
-export const cvPhoto: { image?: ImageMetadata; alt: string; showEmptySlot: boolean } = {
+/** Photo professionnelle, reprise par les deux CV et la section À propos.
+    Sans `image`, les mises en page se resserrent sans emplacement vide. */
+export const cvPhoto: { image?: ImageMetadata; alt: string } = {
   image: portrait,
   alt: "Portrait d’Abdallah Borji",
-  showEmptySlot: true,
 };
 
-export interface CvEntry {
+export interface CvItem {
   title: string;
   place: string;
   when: string;
@@ -46,7 +43,7 @@ export interface CvEntry {
   logos?: LogoName[];
 }
 
-export const cvExperience: CvEntry[] = [
+export const cvExperience: CvItem[] = [
   {
     title: "Développeur logiciel data",
     kind: "stage",
@@ -80,7 +77,7 @@ export const cvExperience: CvEntry[] = [
   },
 ];
 
-export const cvEducation: CvEntry[] = [
+export const cvEducation: CvItem[] = [
   {
     title: "Pré-MSc",
     place: "Epitech, Paris",
@@ -129,6 +126,13 @@ export const cvProjects = [
   },
 ] as const;
 
+/** Les projets du CV, complétés par leur titre et leur dépôt (projects.ts). */
+export const cvProjectEntries = cvProjects.map((item, index) => {
+  const project = projectBySlug(item.slug);
+  if (!project) throw new Error(`Projet introuvable : ${item.slug}`);
+  return { ...item, number: String(index + 1).padStart(2, "0"), title: project.title, repo: project.repo };
+});
+
 export const cvOtherProjects = "Projets académiques : application mobile React Native, boutique React et Strapi, API REST Express et MySQL.";
 
 export const cvSkills = [
@@ -140,7 +144,7 @@ export const cvSkills = [
 
 /** Langages et outils en logos, pour la composition artistique. Mêmes
     compétences que cvSkills ; ce qui n'a pas de logo reste en texte. */
-export const cvToolbox: { title: string; items: { name: string; logo: LogoName; note?: string }[] }[] = [
+export const cvToolbox: { title: string; items: { name: string; logo: LogoName }[] }[] = [
   {
     title: "Langages et web",
     items: [
@@ -184,7 +188,7 @@ export const cvMethods = [
   "RGPD",
 ] as const;
 
-export const cvAward: CvEntry = {
+export const cvAward: CvItem = {
   title: "Prix national TF1",
   place: "Lauréat, catégorie « Sécurité & Confidentialité »",
   context: "Page de confidentialité conforme au RGPD, gestion des cookies comprise, du contenu au design.",
