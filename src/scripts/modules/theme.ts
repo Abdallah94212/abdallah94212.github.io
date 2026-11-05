@@ -26,8 +26,11 @@ export function initTheme() {
     button.setAttribute("aria-label", current() === "dark" ? "Passer au thème clair" : "Passer au thème sombre");
   };
 
+  // La barre du navigateur suit le thème choisi, pas seulement celui du système.
+  const themeColors = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
   const apply = (theme: Theme, persist: boolean) => {
     root.dataset.theme = theme;
+    themeColors.forEach((meta) => (meta.content = theme === "dark" ? "#0b0c10" : "#f2f3f5"));
     if (persist) {
       try {
         localStorage.setItem(STORAGE_KEY, theme);

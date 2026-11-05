@@ -27,7 +27,7 @@ const labelOf = (id: string) => evidence.find((item) => item.id === id)?.label ?
             <ul class="skills__list">
               {group.skills.map((skill) => (
                 <li>
-                  <button class="skill" type="button" aria-pressed="false" data-skill data-used-in={skill.usedIn.join(" ")}>
+                  <button class="skill" type="button" aria-pressed="false" data-skill data-skill-name={skill.name} data-used-in={skill.usedIn.join(" ")}>
                     {skill.name}
                     <span class="visually-hidden"> : mis en pratique dans {skill.usedIn.map(labelOf).join(", ")}</span>
                   </button>

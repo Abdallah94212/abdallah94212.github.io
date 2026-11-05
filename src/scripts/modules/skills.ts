@@ -10,7 +10,7 @@ export function initSkills() {
   const defaultStatus = status?.textContent ?? "";
   let selected: HTMLButtonElement | null = null;
 
-  const nameOf = (button: HTMLButtonElement) => button.firstChild?.textContent?.trim() ?? "";
+  const nameOf = (button: HTMLButtonElement) => button.dataset.skillName ?? "";
 
   const highlight = (button: HTMLButtonElement | null) => {
     const ids = button?.dataset.usedIn?.split(" ") ?? [];
