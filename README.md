@@ -10,7 +10,6 @@ Le site présente mes projets, mon parcours et ce que j’ai appris pendant l’
 | --- | --- |
 | `/` | Accroche, présentation avec photo, projets, parcours (stage, emploi, distinction), compétences, centres d’intérêt, coordonnées et formulaire de contact. |
 | `/projets/<slug>/` | Une étude de cas par projet : contexte et objectif, technologies, captures, lien vers le code et ce que j’en retiens. |
-| `/progression/` | Ce que j’ai appris au fil de l’année et comment j’ai progressé, étape par étape. |
 | `/cv/` | Le CV sur une page A4, avec impression et téléchargement en PDF. |
 | `/404` | Page introuvable, avec des liens vers le reste du site. |
 
@@ -41,7 +40,6 @@ src/
 ├── data/                      Tout le contenu du site
 │   ├── profile.ts             Identité, parcours, compétences, langues, centres d’intérêt
 │   ├── projects.ts            Projets, études de cas et autres dépôts
-│   ├── progression.ts         Étapes de l’année et technologies apprises
 │   ├── cv.ts                  Textes du CV, versions courte et complète
 │   └── logos.ts               Logos des langages et outils du CV
 ├── assets/                    Images optimisées au build : photo, captures des projets, logos

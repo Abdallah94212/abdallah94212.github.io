@@ -4,21 +4,18 @@ import { profile } from "../../data/profile";
 import { url } from "../../lib/url";
 
 interface Props {
-  page: "home" | "progression" | "case" | "cv" | "404";
+  page: "home" | "case" | "cv" | "404";
 }
 
 const { page } = Astro.props;
 const sectionHref = (id: string) => (page === "home" ? `#${id}` : url(`/#${id}`));
 
-/* Les sections de l'accueil, plus la page Progression. Sur l'accueil, le lien
-   de la section lue est signalé au défilement (header.ts, via data-nav-link) ;
-   ailleurs, la page en cours l'est dès le HTML : Projets sur une étude de cas,
-   Progression sur sa page. Le lien Progression n'a pas de data-nav-link :
-   header.ts lui retirerait son repère. */
+/* Les sections de l'accueil. Sur l'accueil, le lien de la section lue est
+   signalé au défilement (header.ts, via data-nav-link) ; sur une étude de cas,
+   Projets l'est dès le HTML. */
 const links = [
   { label: "Projets", href: sectionHref("projets"), section: "projets", current: page === "case" ? "true" : undefined },
   { label: "Parcours", href: sectionHref("parcours"), section: "parcours" },
-  { label: "Progression", href: url("/progression/"), current: page === "progression" ? "page" : undefined },
   { label: "Compétences", href: sectionHref("competences"), section: "competences" },
   { label: "Contact", href: sectionHref("contact"), section: "contact" },
 ] as const satisfies { label: string; href: string; section?: string; current?: "true" | "page" }[];
