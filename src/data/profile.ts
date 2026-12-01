@@ -8,7 +8,7 @@ export const profile = {
   kicker: ["Pré-MSc à Epitech", "Développement, data et web"],
   statement: "J’analyse les données, je conçois des interfaces et je développe des solutions adaptées aux besoins.",
   manifesto:
-    "J’ai encore beaucoup à découvrir, et c’est précisément ce qui me motive. Je recherche une alternance de janvier à août 2027 pour continuer à progresser, apprendre des autres et participer à des projets concrets.",
+    "J’ai encore beaucoup à découvrir, et c’est précisément ce qui me motive. Je recherche une alternance de deux ans à partir de janvier 2027 : le temps de m’intégrer à une équipe, d’apprendre à ses côtés et de suivre des projets concrets dans la durée.",
   email: "abdallah.borji@epitech.eu",
   phone: "07\u00a085\u00a082\u00a088\u00a026",
   phoneHref: "+33785828826",
@@ -18,7 +18,7 @@ export const profile = {
   seo: {
     title: "Abdallah Borji · Développement, data et web",
     description:
-      "Portfolio d’Abdallah Borji, étudiant en Pré-MSc à Epitech : applications data en Python, sites web, projets en équipe. Disponible en alternance de janvier à août 2027.",
+      "Portfolio d’Abdallah Borji, étudiant en Pré-MSc à Epitech : applications data en Python, sites web, projets en équipe. Recherche une alternance de deux ans à partir de janvier 2027.",
   },
 } as const;
 
@@ -41,7 +41,7 @@ export const heroScene = {
     { key: "code", title: "Analyser", detail: "les données" },
     { key: "ui", title: "Concevoir", detail: "la solution" },
   ],
-  next: { title: "Alternance", detail: "janv.\u00a0–\u2060\u00a0août 2027" },
+  next: { title: "Alternance", detail: "janv.\u00a02027 ·\u00a02\u00a0ans" },
 } as const;
 
 export type JourneyKind ="Expérience" | "Formation" | "Distinction" | "Stage";
@@ -62,7 +62,7 @@ export const journey: JourneyItem[] = [
   {
     when: "2020",
     kind: "Stage",
-    title: "Stage d’observation en comptabilité",
+    title: "Stage d’observation en expertise comptable",
     place: "Borji Expertise Comptable, Pontault-Combault",
     text: "Premier contact avec le monde de l’entreprise : procédures, délais, confidentialité des informations.",
   },
@@ -90,8 +90,8 @@ export const journey: JourneyItem[] = [
     when: "2025",
     kind: "Distinction",
     title: "Prix national TF1",
-    place: "Lauréat, au niveau national",
-    text: "Concours national\u00a0: concevoir une page de confidentialité conforme au RGPD, gestion des cookies comprise, du contenu jusqu’au design. Catégorie Sécurité\u00a0& Confidentialité.",
+    place: "Lauréat, catégorie « Sécurité & Confidentialité »",
+    text: "Concevoir une page de confidentialité conforme au RGPD, gestion des cookies comprise, du contenu jusqu’au design.",
   },
   {
     when: "Janv. – juin 2026",

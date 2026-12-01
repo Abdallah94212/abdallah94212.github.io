@@ -11,6 +11,7 @@
     "check": "astro check",
     "validate": "html-validate \"dist/**/*.html\"",
     "cv:pdf": "astro build && node scripts/cv-pdf.mjs",
+    "cv:pdf:design": "astro build && node scripts/cv-design-pdf.mjs",
     "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {

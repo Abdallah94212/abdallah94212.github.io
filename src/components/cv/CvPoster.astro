@@ -77,7 +77,7 @@ const mesh = warpedMesh(14, 10, 0.22);
 /* ---------- Frise de formation, de la plus ancienne à la recherche en cours ---------- */
 const timeline = [
   ...[...cvEducation].reverse().map((entry) => ({ when: entry.when, title: entry.title, place: entry.place.split(",")[0], brief: entry.brief, future: false })),
-  { when: "2027", title: "Alternance", place: "Janvier – août 2027", brief: undefined, future: true },
+  { when: "2027", title: "Alternance", place: "2 ans, dès janvier 2027", brief: undefined, future: true },
 ];
 
 /* ---------- QR code vers le portfolio (une case = un module) ---------- */
@@ -140,7 +140,7 @@ const sparkle = "M0 -1C.1 -.1 .1 -.1 1 0C.1 .1 .1 .1 0 1C-.1 .1 -.1 .1 -1 0C-.1 
   <p class="p-seek">
     <span class="p-seek__label">Recherche</span>
     <span class="p-seek__what">Alternance</span>
-    <span class="p-seek__when">Janv. – août 2027</span>
+    <span class="p-seek__when">2&nbsp;ans · dès janv.&nbsp;2027</span>
   </p>
 
   <section class="win p-fiche" aria-labelledby="p-fiche-title">

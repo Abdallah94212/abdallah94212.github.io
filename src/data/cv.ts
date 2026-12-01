@@ -12,15 +12,15 @@ import { projectBySlug } from "./projects";
 export const cvHeadline = {
   status: "Étudiant en informatique à Epitech (Pré-MSc)",
   fields: "Développement logiciel · Data · Web",
-  availability: "Recherche une alternance de janvier à août 2027",
+  availability: "Recherche une alternance de deux ans à partir de janvier 2027",
 } as const;
 
 /** Accroche du CV : complète pour le PDF, courte pour l'affiche. */
 export const cvSummary =
-  "Étudiant en Pré-MSc à Epitech, j’analyse les données, je conçois des interfaces et je développe des solutions adaptées aux besoins. Pendant six mois de stage chez I2M Advisory, cabinet de conseil au service de grands groupes bancaires, j’ai développé et mis en ligne une application de données en Python, Streamlit et SQL Server. Je recherche une alternance pour continuer sur des projets concrets en développement, data et web.";
+  "Étudiant en Pré-MSc à Epitech, j’analyse les données, je conçois des interfaces et je développe des solutions adaptées aux besoins. Pendant six mois de stage chez I2M Advisory, cabinet de conseil au service de grands groupes bancaires, j’ai développé et mis en ligne une application de données en Python, Streamlit et SQL Server. Je souhaite désormais m’investir sur la durée dans des projets concrets, en développement, en data et sur le web.";
 
 export const cvSummaryBrief =
-  "Étudiant en Pré-MSc à Epitech, j’analyse les données, je conçois des interfaces et je développe des solutions adaptées aux besoins. Après six mois de stage chez I2M Advisory, je recherche une alternance de janvier à août 2027.";
+  "Étudiant en Pré-MSc à Epitech, j’analyse les données, je conçois des interfaces et je développe des solutions adaptées aux besoins. Après six mois de stage chez I2M Advisory, je recherche une alternance de deux ans à partir de janvier 2027.";
 
 /** Photo professionnelle, reprise par les deux CV et la section À propos.
     Sans `image`, les mises en page se resserrent sans emplacement vide. */
