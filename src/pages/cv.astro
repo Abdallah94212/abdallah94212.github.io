@@ -6,6 +6,8 @@ import vt323 from "@fontsource/vt323/files/vt323-latin-400-normal.woff2?url";
 import silkscreen from "@fontsource/silkscreen/files/silkscreen-latin-400-normal.woff2?url";
 import silkscreenBold from "@fontsource/silkscreen/files/silkscreen-latin-700-normal.woff2?url";
 import jetbrains from "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CvPoster from "../components/cv/CvPoster.astro";
 import CvSheet from "../components/cv/CvSheet.astro";
@@ -14,6 +16,10 @@ import { profile } from "../data/profile";
 import { url } from "../lib/url";
 
 const pdfName = "CV-Abdallah-Borji.pdf";
+/* Empreinte du PDF dans le lien : à chaque nouvelle version du CV, l'adresse
+   change, et un navigateur qui a gardé l'ancien fichier en cache (GitHub
+   Pages : 10 minutes) télécharge forcément le nouveau. */
+const pdfVersion = createHash("sha256").update(readFileSync(`public/${pdfName}`)).digest("hex").slice(0, 10);
 ---
 
 <BaseLayout
@@ -42,7 +48,7 @@ const pdfName = "CV-Abdallah-Borji.pdf";
           <Icon name="zoom-out" class="viewer__zoom-out" />
         </button>
         <button class="link needs-js" type="button" data-print>Imprimer <Icon name="printer" /></button>
-        <a class="button" href={url(`/${pdfName}`)} download={pdfName}>Télécharger le PDF <Icon name="download" /></a>
+        <a class="button" href={`${url(`/${pdfName}`)}?v=${pdfVersion}`} download={pdfName}>Télécharger le PDF <Icon name="download" /></a>
       </div>
     </div>
 

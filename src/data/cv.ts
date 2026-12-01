@@ -135,8 +135,8 @@ export const cvOtherProjects = "Projets académiques : application mobile React 
 export const cvSkills = [
   { title: "Développement", items: "Python, JavaScript, HTML / CSS, React, Streamlit" },
   { title: "Data", items: "SQL (SQL Server, PostgreSQL), pandas, Plotly, scikit-learn, ReportLab" },
-  { title: "Outils", items: "Git / GitHub, Docker, n8n, Jupyter, Figma" },
-  { title: "Méthodes", items: "Recueil des besoins, recherche UX, gestion de projet, RGPD" },
+  { title: "Outils", items: "Git / GitHub, Docker, n8n, Jupyter, Figma, Framer" },
+  { title: "Méthodes", items: "Recueil des besoins, recherche UX, gestion de projet, marketing digital, RGPD" },
 ] as const;
 
 /** Langages et outils en logos, pour la composition artistique. Mêmes
@@ -170,6 +170,7 @@ export const cvToolbox: { title: string; items: { name: string; logo: LogoName }
       { name: "Docker", logo: "docker" },
       { name: "n8n", logo: "n8n" },
       { name: "Figma", logo: "figma" },
+      { name: "Framer", logo: "framer" },
     ],
   },
 ];
@@ -182,6 +183,7 @@ export const cvMethods = [
   "Recueil des besoins",
   "Recherche UX",
   "Gestion de projet",
+  "Marketing digital",
   "RGPD",
 ] as const;
 
