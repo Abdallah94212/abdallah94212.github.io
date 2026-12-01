@@ -11,7 +11,6 @@ import { projectBySlug } from "./projects";
 
 export const cvHeadline = {
   status: "Étudiant en informatique à Epitech (Pré-MSc)",
-  fields: "Développement logiciel · Data · Web",
   availability: "Recherche une alternance de deux ans à partir de janvier 2027",
 } as const;
 

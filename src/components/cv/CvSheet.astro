@@ -26,9 +26,12 @@ import { absoluteUrl, shortUrl } from "../../lib/url";
 
 const site = absoluteUrl("/", Astro.site);
 
+/* Coordonnées sur deux lignes centrées. LinkedIn et GitHub en libellés
+   courts (liens cliquables dans le PDF) ; l'adresse du portfolio, courte,
+   reste écrite en entier pour un CV imprimé. */
 const contactLines = [
   [{ text: profile.location }, { text: profile.phone, href: `tel:${profile.phoneHref}` }, { text: profile.email, href: `mailto:${profile.email}` }],
-  [{ text: shortUrl(profile.linkedin), href: profile.linkedin }, { text: shortUrl(profile.github), href: profile.github }, ...(site ? [{ text: shortUrl(site), href: site }] : [])],
+  [{ text: "LinkedIn", href: profile.linkedin }, { text: "GitHub", href: profile.github }, ...(site ? [{ text: shortUrl(site), href: site }] : [])],
 ];
 
 
@@ -114,6 +117,26 @@ const skills = [
     </section>
 
     <section class="cv-section">
+      <h2 id="cv-distinction">Distinction</h2>
+      <article class="cv-item">
+        <div class="cv-row">
+          <h3 class="cv-title">
+            {cvAward.title}
+            <span class="cv-place">{fr(` – ${cvAward.place}`)}</span>
+          </h3>
+          <p class="cv-meta">{cvAward.when}</p>
+        </div>
+        {
+          cvAward.context && (
+            <ul class="cv-points">
+              <li>{fr(cvAward.context)}</li>
+            </ul>
+          )
+        }
+      </article>
+    </section>
+
+    <section class="cv-section">
       <h2 id="cv-projets">Projets</h2>
       {
         cvProjectEntries.map((project) => (
@@ -136,26 +159,6 @@ const skills = [
         {" · "}
         {fr(cvOtherProjects)}
       </p>
-    </section>
-
-    <section class="cv-section">
-      <h2 id="cv-distinction">Distinction</h2>
-      <article class="cv-item">
-        <div class="cv-row">
-          <h3 class="cv-title">
-            {cvAward.title}
-            <span class="cv-place">{fr(` – ${cvAward.place}`)}</span>
-          </h3>
-          <p class="cv-meta">{cvAward.when}</p>
-        </div>
-        {
-          cvAward.context && (
-            <ul class="cv-points">
-              <li>{fr(cvAward.context)}</li>
-            </ul>
-          )
-        }
-      </article>
     </section>
 
     <section class="cv-section">
@@ -241,12 +244,27 @@ const skills = [
     font-weight: 600;
   }
 
-  /* ---------- En-tête : identité à gauche, photo à droite ---------- */
+  /* ---------- En-tête centré ----------
+     Avec photo : trois colonnes, la photo à droite et une colonne vide de même
+     largeur à gauche, pour que le texte reste centré sur l'axe de la page. */
+  .cv-head {
+    text-align: center;
+  }
+
   .cv-head--photo {
     display: grid;
-    grid-template-columns: 1fr 23mm;
-    align-items: end;
-    column-gap: 8mm;
+    grid-template-columns: 22mm 1fr 22mm;
+    align-items: center;
+    column-gap: 6mm;
+  }
+
+  .cv-head--photo .cv-head__text {
+    grid-column: 2;
+  }
+
+  .cv-head--photo .cv-head__photo {
+    grid-column: 3;
+    grid-row: 1;
   }
 
   .cv .cv-head__name {
@@ -300,10 +318,12 @@ const skills = [
   }
 
   /* ---------- Profil : le seul passage en italique ----------
-     Mis en retrait des deux côtés : des lignes d'environ 95 signes, plus
-     confortables qu'une pleine largeur, et un interligne généreux. */
+     Centré sous l'en-tête, en retrait des deux côtés : des lignes d'environ
+     95 signes, plus confortables qu'une pleine largeur, et un interligne
+     généreux. */
   .cv-summary {
-    margin: 8pt 9mm 0;
+    margin: 8pt 12mm 0;
+    text-align: center;
     color: #333;
     font-size: 8.8pt;
     font-style: italic;
@@ -323,7 +343,7 @@ const skills = [
     font-size: 8.3pt;
     font-weight: 700;
     line-height: 10pt;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
   }
 
