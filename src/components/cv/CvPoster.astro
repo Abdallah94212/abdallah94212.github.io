@@ -14,11 +14,12 @@ import "@fontsource/silkscreen/latin-400.css";
 import "@fontsource/silkscreen/latin-700.css";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
+import "@fontsource/jetbrains-mono/latin-400-italic.css";
 import { Image } from "astro:assets";
 import QRCode from "qrcode";
 import Logo from "../ui/Logo.astro";
 import { languages, profile, skillGroups } from "../../data/profile";
-import { cvAward, cvEducation, cvExperience, cvHeadline, cvInterests, cvMethods, cvPhoto, cvProjectEntries, cvSummaryBrief, cvToolbox } from "../../data/cv";
+import { cvAward, cvEducation, cvExperience, cvHeadline, cvInterests, cvMethods, cvPhoto, cvProjectEntries, cvSummary, cvToolbox } from "../../data/cv";
 import { fr } from "../../lib/fr";
 import { absoluteUrl, projectUrl, shortUrl } from "../../lib/url";
 
@@ -169,7 +170,7 @@ const sparkle = "M0 -1C.1 -.1 .1 -.1 1 0C.1 .1 .1 .1 0 1C-.1 .1 -.1 .1 -1 0C-.1 
   <section class="win p-profile" aria-labelledby="p-profile-title">
     <header class="win__bar"><h2 id="p-profile-title">Profil</h2><span class="win__ctrl" aria-hidden="true"><i></i><i></i><i></i></span></header>
     <div class="win__body">
-      <p class="profile-text">{fr(cvSummaryBrief)}</p>
+      <p class="profile-text">{fr(cvSummary)}</p>
     </div>
   </section>
 
@@ -734,23 +735,22 @@ const sparkle = "M0 -1C.1 -.1 .1 -.1 1 0C.1 .1 .1 .1 0 1C-.1 .1 -.1 .1 -1 0C-.1 
     grid-row: 4;
   }
 
-  /* Safari et Chrome ne coupent pas les lignes au même endroit : le texte
-     est centré dans sa fenêtre, avec de la marge pour une ligne de plus. */
+  /* Le profil complet, en JetBrains Mono italique : la police pixel n'a pas
+     d'italique, et une inclinaison simulée la rendrait illisible. Le texte
+     est centré dans sa fenêtre (hauteur fixe), avec de la marge pour une
+     ligne de plus : Safari et Chrome ne coupent pas les lignes au même
+     endroit. */
   .p-profile .win__body {
     display: flex;
     align-items: center;
-    padding-block: calc(2 * var(--u));
   }
 
-  /* Passage à la ligne simple : avec « pretty » (réglage global des
-     paragraphes), Safari raccourcit les lignes et la justification creuse
-     d'énormes espaces entre les mots. */
   .profile-text {
-    font-family: var(--pixel);
-    font-size: calc(3.95 * var(--u));
-    line-height: 1.12;
-    text-align: justify;
-    text-wrap: wrap;
+    font-family: var(--mono);
+    font-size: calc(2.2 * var(--u));
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.55;
     hyphens: manual;
   }
 

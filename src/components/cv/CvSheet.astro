@@ -3,38 +3,34 @@
    colonne. Il n'apparaît qu'à l'impression et dans le PDF à télécharger
    (npm run cv:pdf) ; à l'écran, c'est la composition artistique qui s'affiche.
 
-   Gabarit : un CV classique de recrutement, mesuré sur une référence A4.
-   Arial, texte courant 9,3 pt, titres de rubriques en capitales soulignés
-   d'un filet fin, dates et lieux alignés à droite, détails en puces.
+   Hiérarchie portée par la graisse, la casse et l'interlettrage plutôt que
+   par la taille : rubriques en petites capitales espacées, intitulés (poste,
+   diplôme, projet) en demi-gras suivis de l'organisme, dates en gris. Le profil, en
+   italique, est la seule respiration éditoriale du document.
+
    Structure simple (titres, paragraphes, listes) : l'ordre de lecture du
-   PDF suit celui du document, sans tableau ni colonne. */
+   PDF suit celui du document, sans tableau ni colonne. La photo vient après
+   le texte de l'en-tête dans le document, et n'entre donc pas dans le texte
+   extrait avant lui. Polices statiques : Chrome les intègre au PDF comme du
+   vrai texte. */
+import "@fontsource/mona-sans/latin-400.css";
+import "@fontsource/mona-sans/latin-400-italic.css";
+import "@fontsource/mona-sans/latin-500.css";
+import "@fontsource/mona-sans/latin-600.css";
+import "@fontsource/mona-sans/latin-700.css";
+import { Image } from "astro:assets";
 import { languages, profile } from "../../data/profile";
-import { cvAward, cvEducation, cvExperience, cvHeadline, cvInterests, cvOtherProjects, cvProjectEntries, cvSkills, cvSummary } from "../../data/cv";
+import { cvAward, cvEducation, cvExperience, cvHeadline, cvInterests, cvOtherProjects, cvPhoto, cvProjectEntries, cvSkills, cvSummary } from "../../data/cv";
 import { fr } from "../../lib/fr";
 import { absoluteUrl, shortUrl } from "../../lib/url";
 
 const site = absoluteUrl("/", Astro.site);
 
-/** « Organisme, Ville » : l'organisme à gauche, la ville alignée à droite. */
-const split = (place: string) => {
-  const index = place.lastIndexOf(", ");
-  return index < 0 ? { org: place, city: "" } : { org: place.slice(0, index), city: place.slice(index + 2) };
-};
-
-const identity = [cvHeadline.status, profile.location, profile.phone];
-const links = [
-  { text: profile.email, href: `mailto:${profile.email}` },
-  { text: shortUrl(profile.linkedin), href: profile.linkedin },
-  { text: shortUrl(profile.github), href: profile.github },
-  ...(site ? [{ text: shortUrl(site), href: site }] : []),
+const contactLines = [
+  [{ text: profile.location }, { text: profile.phone, href: `tel:${profile.phoneHref}` }, { text: profile.email, href: `mailto:${profile.email}` }],
+  [{ text: shortUrl(profile.linkedin), href: profile.linkedin }, { text: shortUrl(profile.github), href: profile.github }, ...(site ? [{ text: shortUrl(site), href: site }] : [])],
 ];
 
-const objective = `${cvHeadline.availability} : ${cvHeadline.fields.split(" · ").join(", ")}`;
-
-/* Le baccalauréat n'a pas de détail : comme sur la référence, le lycée en
-   titre et le diplôme en texte simple. */
-const education = cvEducation.map((entry) => ({ ...entry, ...split(entry.place), plain: !entry.context }));
-const experience = cvExperience.map((entry) => ({ ...entry, ...split(entry.place) }));
 
 const skills = [
   ...cvSkills.map((group) => ({ label: group.title, text: group.items })),
@@ -45,53 +41,47 @@ const skills = [
 
 <div class="cv-print">
   <article class="cv" aria-labelledby="cv-name">
-    <header class="cv-head">
-      <h1 class="cv-head__name" id="cv-name">{profile.name}</h1>
-      <p class="cv-head__line">{identity.map((item, index) => (index ? <>{" | "}{item}</> : item))}</p>
-      <p class="cv-head__line">
-        {
-          links.map((link, index) => (
-            <>
-              {index ? " | " : ""}
-              <a href={link.href}>{link.text}</a>
-            </>
-          ))
-        }
-      </p>
-      <p class="cv-head__objective">{fr(objective)}</p>
-      <p class="cv-head__summary">{fr(cvSummary)}</p>
+    <header class:list={["cv-head", { "cv-head--photo": cvPhoto.image }]}>
+      <div class="cv-head__text">
+        <h1 class="cv-head__name" id="cv-name">{profile.name}</h1>
+        <p class="cv-head__status">{cvHeadline.status}</p>
+        <p class="cv-head__objective">{cvHeadline.availability}</p>
+        <div class="cv-head__contact">
+          {
+            contactLines.map((line) => (
+              <p>
+                {line.map((item, index) => (
+                  <>
+                    {index ? <span class="cv-sep">{" · "}</span> : ""}
+                    {item.href ? <a href={item.href}>{item.text}</a> : item.text}
+                  </>
+                ))}
+              </p>
+            ))
+          }
+        </div>
+      </div>
+      {cvPhoto.image && <Image class="cv-head__photo" src={cvPhoto.image} alt={cvPhoto.alt} width={480} height={600} fit="cover" position="top" format="jpg" quality={85} loading="eager" />}
     </header>
 
+    <p class="cv-summary">{fr(cvSummary)}</p>
+
     <section class="cv-section" aria-labelledby="cv-formation">
-      <h2 id="cv-formation">FORMATION</h2>
+      <h2 id="cv-formation">Formation</h2>
       {
-        education.map((entry) => (
+        cvEducation.map((entry) => (
           <article class="cv-item">
-            {entry.plain ? (
-              <>
-                <div class="cv-row">
-                  <h3 class="cv-org cv-caps">{entry.org}</h3>
-                  <p class="cv-place">{entry.city}</p>
-                </div>
-                <div class="cv-row">
-                  <p>{entry.title}</p>
-                  <p class="cv-date">{entry.when}</p>
-                </div>
-              </>
-            ) : (
-              <>
-                <div class="cv-row">
-                  <h3 class="cv-org">{entry.org}</h3>
-                  <p class="cv-place">{entry.city}</p>
-                </div>
-                <div class="cv-row">
-                  <p class="cv-role cv-caps">{entry.title}</p>
-                  <p class="cv-date">{entry.when}</p>
-                </div>
-                <ul class="cv-points">
-                  <li>{fr(entry.context!)}</li>
-                </ul>
-              </>
+            <div class="cv-row">
+              <h3 class="cv-title">
+                {entry.title}
+                <span class="cv-place">{`\u00a0· ${entry.place}`}</span>
+              </h3>
+              <p class="cv-meta">{entry.when}</p>
+            </div>
+            {entry.context && (
+              <ul class="cv-points">
+                <li>{fr(entry.context)}</li>
+              </ul>
             )}
           </article>
         ))
@@ -99,21 +89,18 @@ const skills = [
     </section>
 
     <section class="cv-section" aria-labelledby="cv-experience">
-      <h2 id="cv-experience">EXPÉRIENCES PROFESSIONNELLES</h2>
+      <h2 id="cv-experience">Expériences professionnelles</h2>
       {
-        experience.map((entry) => (
+        cvExperience.map((entry) => (
           <article class="cv-item">
             <div class="cv-row">
-              <h3 class="cv-org">
-                <span class="cv-caps">{entry.org}</span>
-                {entry.context && <span class="cv-sub">{fr(`\u00a0– ${entry.context}`)}</span>}
+              <h3 class="cv-title">
+                {entry.kind ? `${entry.title} (${entry.kind})` : entry.title}
+                <span class="cv-place">{`\u00a0· ${entry.place}`}</span>
               </h3>
-              <p class="cv-place">{entry.city}</p>
+              <p class="cv-meta">{entry.when}</p>
             </div>
-            <div class="cv-row">
-              <p class="cv-role">{entry.kind ? `${entry.title} (${entry.kind})` : entry.title}</p>
-              <p class="cv-date">{entry.when}</p>
-            </div>
+            {entry.context && <p class="cv-context">{fr(entry.context)}</p>}
             {entry.points && (
               <ul class="cv-points">
                 {entry.points.map((point) => (
@@ -127,16 +114,16 @@ const skills = [
     </section>
 
     <section class="cv-section" aria-labelledby="cv-projets">
-      <h2 id="cv-projets">PROJETS</h2>
+      <h2 id="cv-projets">Projets</h2>
       {
         cvProjectEntries.map((project) => (
           <article class="cv-item">
             <div class="cv-row">
-              <h3 class="cv-org">
-                <a class="cv-caps" href={project.repo}>{project.title}</a>
-                <span class="cv-sub">{` – ${project.subtitle}`}</span>
+              <h3 class="cv-title">
+                <a href={project.repo}>{project.title}</a>
+                <span class="cv-place">{` – ${project.subtitle}`}</span>
               </h3>
-              <p class="cv-date">{project.stack}</p>
+              <p class="cv-meta">{project.stack}</p>
             </div>
             <ul class="cv-points">
               <li>{fr(project.text)}</li>
@@ -144,18 +131,22 @@ const skills = [
           </article>
         ))
       }
-      <p class="cv-other"><strong>Autres projets</strong>{"\u00a0· "}{fr(cvOtherProjects)}</p>
+      <p class="cv-other">
+        <strong>Autres projets</strong>
+        {" · "}
+        {fr(cvOtherProjects)}
+      </p>
     </section>
 
     <section class="cv-section" aria-labelledby="cv-distinction">
-      <h2 id="cv-distinction">DISTINCTION</h2>
+      <h2 id="cv-distinction">Distinction</h2>
       <article class="cv-item">
         <div class="cv-row">
-          <h3 class="cv-org">
-            <span class="cv-caps">{cvAward.title}</span>
-            <span class="cv-sub">{fr(`\u00a0– ${cvAward.place}`)}</span>
+          <h3 class="cv-title">
+            {cvAward.title}
+            <span class="cv-place">{fr(` – ${cvAward.place}`)}</span>
           </h3>
-          <p class="cv-date">{cvAward.when}</p>
+          <p class="cv-meta">{cvAward.when}</p>
         </div>
         {
           cvAward.context && (
@@ -168,12 +159,12 @@ const skills = [
     </section>
 
     <section class="cv-section" aria-labelledby="cv-competences">
-      <h2 id="cv-competences">COMPÉTENCES, LANGUES ET CENTRES D’INTÉRÊT</h2>
-      <ul class="cv-points cv-skills">
+      <h2 id="cv-competences">Compétences, langues et centres d’intérêt</h2>
+      <ul class="cv-skills">
         {
           skills.map((group) => (
             <li>
-              <span class="cv-label">{group.label}</span>
+              <strong>{group.label}</strong>
               {` : ${group.text}`}
             </li>
           ))
@@ -191,19 +182,22 @@ const skills = [
     }
   }
 
-  /* Mesures en points, relevées sur la référence A4 (1 pt = 2,026 px à
-     1 206 px de large) : texte 9,3 pt, objectif 10 pt, titres 9,2 pt,
-     dates 8 pt, filets de 0,75 pt, marges de 12,5 mm. */
+  /* Échelle : texte 8,4 pt ; rubriques 8,3 pt en capitales espacées ;
+     intitulés 8,9 pt demi-gras ; nom 18 pt. L'espace sépare les rubriques
+     (10 pt) deux fois plus que les éléments d'une même rubrique (4,5 pt). */
   .cv {
-    --ink: #000;
-    --link: #1155cc;
-    --fs: 9pt;
-    --lh: 10.8pt; /* interligne des puces */
-    --row: 12.2pt; /* hauteur d'une ligne de titre (organisme, intitulé) */
-    --item-gap: 3.6pt; /* entre deux expériences ou formations */
-    --section-gap: 6.6pt; /* avant un titre de rubrique */
-    --margin-x: 12.5mm;
-    --margin-top: 8.5mm;
+    --ink: #111;
+    --text: #262626;
+    --muted: #6b6b6b;
+    --rule: #1a1a1a;
+    --fs: 8.4pt;
+    --lh: 10.8pt;
+    --row: 11.4pt;
+    --item-gap: 4.5pt;
+    --section-gap: 10pt;
+    --indent: 4.2mm;
+    --margin-x: 12mm;
+    --margin-top: 9mm;
 
     /* Marges dessinées dans la feuille : @page { margin: 0 } évite que le
        navigateur ajoute date et adresse. Un navigateur qui impose quand même
@@ -212,8 +206,8 @@ const skills = [
     --imposed: calc((210mm - 100vw) / 2);
     padding: clamp(0mm, var(--margin-top) - var(--imposed), var(--margin-top)) clamp(0mm, var(--margin-x) - var(--imposed), var(--margin-x)) 0;
     background: #fff;
-    color: var(--ink);
-    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    color: var(--text);
+    font-family: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
     font-size: var(--fs);
     font-weight: 400;
     line-height: var(--lh);
@@ -227,8 +221,8 @@ const skills = [
     text-decoration: none;
   }
 
-   /* Les titres gardent la police et l'interlignage du document (le site
-     leur donne une police élargie et resserrée). */
+  /* Les titres gardent la police du document (le site leur donne une
+     police élargie et resserrée). */
   .cv h1,
   .cv h2,
   .cv h3 {
@@ -242,65 +236,95 @@ const skills = [
     line-height: inherit;
   }
 
-  .cv-caps {
-    text-transform: uppercase;
+  .cv strong {
+    color: var(--ink);
+    font-weight: 600;
   }
 
-  /* ---------- En-tête centré ---------- */
-  .cv-head {
-    text-align: center;
+  /* ---------- En-tête : identité à gauche, photo à droite ---------- */
+  .cv-head--photo {
+    display: grid;
+    grid-template-columns: 1fr 23mm;
+    align-items: end;
+    column-gap: 8mm;
   }
 
   .cv .cv-head__name {
-    font-size: 14pt;
+    color: var(--ink);
+    font-size: 18pt;
     font-weight: 700;
-    line-height: 17pt;
+    line-height: 20pt;
+    letter-spacing: -0.01em;
   }
 
-  .cv-head__line {
-    margin-top: 1.6pt;
-    font-size: 9pt;
-    line-height: 11.4pt;
-  }
-
-  .cv-head__line a {
-    color: var(--link);
-    text-decoration: underline;
-    text-underline-offset: 1pt;
-    text-decoration-thickness: 0.5pt;
+  .cv-head__status {
+    margin-top: 2pt;
+    color: var(--muted);
+    font-size: 9.2pt;
+    font-weight: 500;
   }
 
   .cv-head__objective {
+    margin-top: 5pt;
+    color: var(--ink);
+    font-size: 9.6pt;
+    font-weight: 600;
+  }
+
+  .cv-head__contact {
     margin-top: 7pt;
-    font-size: 10pt;
-    font-weight: 700;
-    line-height: 12pt;
+    font-size: 8.3pt;
+    line-height: 11.2pt;
+  }
+
+  .cv-head__contact a {
     text-decoration: underline;
+    text-decoration-color: #b5b5b5;
+    text-decoration-thickness: 0.5pt;
     text-underline-offset: 1.5pt;
-    text-decoration-thickness: 0.75pt;
   }
 
-  .cv-head__summary {
-    margin-top: 4.5pt;
-    text-align: justify;
-    text-align-last: center;
-    hyphens: manual;
+  .cv-sep {
+    color: #a0a0a0;
   }
 
-  /* ---------- Rubriques : titre en capitales, filet pleine largeur ---------- */
+  /* Portrait 4:5, cadré par le haut, sans retouche ni filtre. */
+  .cv-head__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: 1.2mm;
+  }
+
+  /* ---------- Profil : le seul passage en italique ----------
+     Mis en retrait des deux côtés : des lignes d'environ 95 signes, plus
+     confortables qu'une pleine largeur, et un interligne généreux. */
+  .cv-summary {
+    margin: 8pt 9mm 0;
+    color: #333;
+    font-size: 8.8pt;
+    font-style: italic;
+    line-height: 13pt;
+  }
+
+  /* ---------- Rubriques ---------- */
   .cv-section {
     margin-top: var(--section-gap);
   }
 
   .cv-section h2 {
-    padding-bottom: 2.2pt;
-    margin: 0 -0.8mm 4pt -0.5mm; /* le filet dépasse un peu du texte, comme sur la référence */
-    padding-left: 0.5mm;
-    border-bottom: 0.75pt solid var(--ink);
-    font-size: 9.2pt;
+    padding-bottom: 2.5pt;
+    margin-bottom: 5pt;
+    border-bottom: 0.6pt solid var(--rule);
+    color: var(--ink);
+    font-size: 8.3pt;
     font-weight: 700;
-    line-height: 11pt;
-    letter-spacing: 0.01em;
+    line-height: 10pt;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
   .cv-item + .cv-item {
@@ -313,39 +337,43 @@ const skills = [
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 12pt;
+    gap: 10pt;
     line-height: var(--row);
   }
 
-  .cv-org,
-  .cv-role,
+  /* Intitulé (poste, diplôme, projet) en demi-gras, puis l'organisme. */
+  .cv .cv-title {
+    color: var(--ink);
+    font-size: 8.9pt;
+    font-weight: 600;
+  }
+
   .cv-place {
-    font-weight: 700;
-  }
-
-  .cv-place,
-  .cv-date {
-    flex: none;
-    text-align: right;
-  }
-
-  .cv-date {
-    font-size: 8pt;
-  }
-
-  .cv-sub {
+    color: #3a3a3a;
+    font-size: var(--fs);
     font-weight: 400;
   }
 
-  /* ---------- Puces : point à 7 mm du bord, texte à 12,5 mm ---------- */
+  .cv-context {
+    color: var(--muted);
+  }
+
+  .cv-meta {
+    flex: none;
+    color: var(--muted);
+    font-size: 8pt;
+    text-align: right;
+  }
+
+  /* ---------- Puces : petit point gris, texte en retrait suspendu ---------- */
   .cv-points {
-    margin-top: 1pt;
-    padding-left: 12.5mm;
+    margin-top: 1.5pt;
+    padding-left: var(--indent);
     list-style: none;
   }
 
   .cv-points li + li {
-    margin-top: 0.6pt;
+    margin-top: 1.2pt;
   }
 
   /* La puce est dessinée en CSS, dans le flux du texte et sans
@@ -355,11 +383,11 @@ const skills = [
   .cv-points li::before {
     content: "";
     display: inline-block;
-    width: 2.6pt;
-    height: 2.6pt;
-    margin: 0 calc(5.6mm - 2.6pt) 0 -5.6mm;
+    width: 2.2pt;
+    height: 2.2pt;
+    margin: 0 calc(var(--indent) - 2.2pt) 0 calc(-1 * var(--indent));
     border-radius: 50%;
-    background: var(--ink);
+    background: #555;
     vertical-align: 0.22em;
   }
 
@@ -367,14 +395,12 @@ const skills = [
     margin-top: var(--item-gap);
   }
 
-  .cv-other strong {
-    font-weight: 700;
+  .cv-skills {
+    list-style: none;
   }
 
-  .cv-label {
-    text-decoration: underline;
-    text-underline-offset: 1pt;
-    text-decoration-thickness: 0.5pt;
+  .cv-skills li + li {
+    margin-top: 1pt;
   }
 
   @media print {
