@@ -19,12 +19,10 @@ try {
   const base = (process.env.BASE_PATH ?? "").replace(/\/$/, "");
   await page.goto(`http://localhost:${server.port}${base}/cv/`, { waitUntil: "networkidle" });
 
-  // En média « print », seule la version professionnelle est affichée : on
-  // attend que ses polices soient chargées avant d'imprimer.
+  // En média « print », seule la version professionnelle est affichée (en
+  // Arial, police du système) : on attend la fin du chargement des polices.
   await page.emulateMedia({ media: "print" });
   await page.evaluate(async () => {
-    await Promise.all(["400", "600", "800"].map((weight) => document.fonts.load(`${weight} 1em "Mona Sans"`)));
-    await document.fonts.load(`500 1em "JetBrains Mono"`);
     await document.fonts.ready;
     // La photo, si elle existe, doit être chargée avant l'impression.
     await Promise.all([...document.querySelectorAll(".cv-print img")].map((img) => img.decode().catch(() => {})));
