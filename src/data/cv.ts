@@ -49,9 +49,9 @@ export const cvExperience: CvItem[] = [
     place: "I2M Advisory",
     when: "Janvier – juin 2026",
     description:
-      "Au sein d’I2M Advisory, cabinet de conseil intervenant auprès de grands groupes bancaires, j’ai participé au développement d’une application destinée à faciliter l’importation, l’analyse et la restitution des données de portefeuilles clients. Développée en Python et Streamlit et connectée à une base SQL Server, cette solution permettait de contrôler les données importées, d’identifier automatiquement les correspondances entre colonnes et de détecter les changements de structure avant leur intégration en base. J’ai également développé des fonctionnalités de visualisation et de restitution, comprenant des tableaux de bord interactifs, des graphiques, des exports CSV et la génération de factsheets PDF. Enfin, j’ai contribué à la mise en ligne de l’application sur Streamlit Cloud, à l’automatisation des imports avec n8n et à la configuration de l’environnement de développement sous Docker.",
+      "Au sein d’I2M Advisory, cabinet de conseil intervenant auprès de grands groupes bancaires, j’ai participé au développement d’une application Python et Streamlit, connectée à SQL Server, qui contrôle, analyse et restitue les données de portefeuilles clients. J’y ai développé les tableaux de bord et la génération de factsheets PDF, et contribué à sa mise en ligne ainsi qu’à l’automatisation des imports avec n8n.",
     brief:
-      "Développement d’une application de traitement et d’analyse de données financières chez I2M Advisory. Conçue avec Python, Streamlit et SQL Server, elle permettait de contrôler les imports, d’analyser les portefeuilles clients et de produire des tableaux de bord et des factsheets PDF. Participation à sa mise en ligne et à l’automatisation des traitements.",
+      "Participation au développement d’une application Python et SQL Server qui contrôle, analyse et restitue les données de portefeuilles clients : tableaux de bord, factsheets PDF, mise en ligne.",
     logos: ["python", "streamlit", "sqlserver", "docker"],
   },
   {
