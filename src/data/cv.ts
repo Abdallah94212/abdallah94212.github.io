@@ -34,7 +34,9 @@ export interface CvItem {
   kind?: string;
   context?: string;
   points?: string[];
-  /** Version courte, pour la composition artistique. */
+  /** Récit suivi de l'expérience, pour le CV ATS (à la place des puces). */
+  description?: string;
+  /** Version courte du même récit, pour la composition artistique. */
   brief?: string;
   /** Technologies, affichées en logos dans la composition artistique. */
   logos?: LogoName[];
@@ -42,19 +44,14 @@ export interface CvItem {
 
 export const cvExperience: CvItem[] = [
   {
-    title: "Développeur logiciel data",
+    title: "Développeur logiciel Data",
     kind: "stage",
     place: "I2M Advisory",
     when: "Janvier – juin 2026",
-    context: "Cabinet de conseil en données, sous-traitant de grands groupes bancaires (Natixis, BNP Paribas).",
-    points: [
-      "Développement d’une application Python et Streamlit connectée à SQL Server : import, analyse et restitution des données de portefeuilles des clients du cabinet.",
-      "Imports contrôlés : correspondance des colonnes suggérée automatiquement, détection des changements de structure, tests avant écriture en base, mise à jour des lignes existantes (upsert).",
-      "Restitution : exports CSV de requêtes SQL, graphiques Plotly, tableau de bord des portefeuilles face à leurs indices de référence, factsheets PDF (ReportLab).",
-      "Mise en ligne sur Streamlit Cloud, après remplacement d’un pilote SQL Server incompatible (pyodbc par pymssql). Imports automatisés avec n8n, environnement de développement sous Docker.",
-    ],
+    description:
+      "Au sein d’I2M Advisory, cabinet de conseil intervenant auprès de grands groupes bancaires, j’ai participé au développement d’une application destinée à faciliter l’importation, l’analyse et la restitution des données de portefeuilles clients. Développée en Python et Streamlit et connectée à une base SQL Server, cette solution permettait de contrôler les données importées, d’identifier automatiquement les correspondances entre colonnes et de détecter les changements de structure avant leur intégration en base. J’ai également développé des fonctionnalités de visualisation et de restitution, comprenant des tableaux de bord interactifs, des graphiques, des exports CSV et la génération de factsheets PDF. Enfin, j’ai contribué à la mise en ligne de l’application sur Streamlit Cloud, à l’automatisation des imports avec n8n et à la configuration de l’environnement de développement sous Docker.",
     brief:
-      "Cabinet de conseil data, sous-traitant de grands groupes bancaires (Natixis, BNP Paribas). Outil Python et Streamlit sur SQL Server : imports contrôlés, tableau de bord, factsheets PDF.",
+      "Développement d’une application de traitement et d’analyse de données financières chez I2M Advisory. Conçue avec Python, Streamlit et SQL Server, elle permettait de contrôler les imports, d’analyser les portefeuilles clients et de produire des tableaux de bord et des factsheets PDF. Participation à sa mise en ligne et à l’automatisation des traitements.",
     logos: ["python", "streamlit", "sqlserver", "docker"],
   },
   {

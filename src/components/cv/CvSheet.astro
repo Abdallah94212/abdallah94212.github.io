@@ -104,6 +104,7 @@ const skills = [
               <p class="cv-meta">{entry.when}</p>
             </div>
             {entry.context && <p class="cv-context">{fr(entry.context)}</p>}
+            {entry.description && <p class="cv-desc">{fr(entry.description)}</p>}
             {entry.points && (
               <ul class="cv-points">
                 {entry.points.map((point) => (
@@ -409,6 +410,14 @@ const skills = [
     border-radius: 50%;
     background: #555;
     vertical-align: 0.22em;
+  }
+
+  /* Récit d'une expérience : un paragraphe suivi, aligné sur le texte des
+     puces, plutôt qu'une liste de tâches. */
+  .cv-desc {
+    margin-top: 2pt;
+    padding-left: var(--indent);
+    line-height: 12.4pt;
   }
 
   .cv-other {
