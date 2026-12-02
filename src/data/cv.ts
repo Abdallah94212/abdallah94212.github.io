@@ -76,7 +76,7 @@ export const cvEducation: CvItem[] = [
     title: "Pré-MSc",
     place: "Epitech, Paris",
     when: "2026 – aujourd’hui",
-    context: "Formation en informatique par projets, en préparation du Master of Science d’Epitech.",
+    context: "Cursus en informatique préparant au Master of Science d’Epitech.",
   },
   {
     title: "Business & Technology Manager",
