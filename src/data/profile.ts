@@ -26,7 +26,7 @@ export const profile = {
 export const facts = [
   { value: "6 mois", label: "Stage de développeur logiciel data chez I2M Advisory, de janvier à juin 2026." },
   { value: "Lauréat", label: "Prix national TF1, catégorie « Sécurité & Confidentialité », en 2025." },
-  { value: "Epitech", label: "En Pré-MSc depuis 2026\u00a0: informatique et développement logiciel." },
+  { value: "Epitech", label: "En Pré-MSc depuis 2026\u00a0: cursus en informatique préparant au Master of Science." },
 ] as const;
 
 /* La maquette de l'accueil (HeroScene) : le socle, trois verbes pour la
@@ -112,7 +112,7 @@ export const journey: JourneyItem[] = [
     kind: "Formation",
     title: "Pré-MSc",
     place: "Epitech, Paris",
-    text: "Informatique, développement logiciel et conception de projets techniques, en préparation du MSc.",
+    text: "Cursus en informatique préparant au Master of Science d’Epitech.",
   },
 ];
 
