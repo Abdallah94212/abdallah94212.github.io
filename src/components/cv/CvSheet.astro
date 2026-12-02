@@ -27,11 +27,12 @@ import { absoluteUrl, shortUrl } from "../../lib/url";
 const site = absoluteUrl("/", Astro.site);
 
 /* Coordonnées sur deux lignes centrées. LinkedIn et GitHub en libellés
-   courts (liens cliquables dans le PDF) ; l'adresse du portfolio, courte,
-   reste écrite en entier pour un CV imprimé. */
+   courts (liens cliquables dans le PDF) ; le portfolio est annoncé par son
+   nom, et son adresse, courte, reste écrite en entier pour un CV imprimé
+   et pour les ATS. */
 const contactLines = [
   [{ text: profile.location }, { text: profile.phone, href: `tel:${profile.phoneHref}` }, { text: profile.email, href: `mailto:${profile.email}` }],
-  [{ text: "LinkedIn", href: profile.linkedin }, { text: "GitHub", href: profile.github }, ...(site ? [{ text: shortUrl(site), href: site }] : [])],
+  [{ text: "LinkedIn", href: profile.linkedin }, { text: "GitHub", href: profile.github }, ...(site ? [{ text: `Portfolio : ${shortUrl(site)}`, href: site }] : [])],
 ];
 
 
